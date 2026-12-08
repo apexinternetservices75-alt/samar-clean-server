@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0A2540"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سمر كلين | المنصة المتكاملة لخدمات التنظيف</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: { 950: '#061729', 900: '#0A2540', 800: '#103A63', 700: '#17528A' },
+                        skybrand: { 400: '#38BDF8', 500: '#00A8E8', 600: '#0284C7' },
+                        goldbrand: { 300: '#FCD34D', 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+                    },
+                    boxShadow: {
+                        'glow-sky': '0 0 20px rgba(0, 168, 232, 0.35)',
+                        'glow-gold': '0 0 18px rgba(251, 191, 36, 0.45)',
+                        'app-frame': '0 25px 60px -15px rgba(6, 23, 41, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top right, #103A63 0%, #0A2540 50%, #051322 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-dark {
+            background: rgba(16, 58, 99, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+        }
+        .sparkle-anim { animation: twinkle 2.8s infinite ease-in-out; }
+        .sparkle-delay-1 { animation-delay: 0.7s; }
+        @keyframes sheen {
+            0% { transform: translateX(150%) skewX(-25deg); }
+            100% { transform: translateX(-250%) skewX(-25deg); }
+        }
+        .promo-sheen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            animation: sheen 4.5s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .tab-view { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #invoice-printable-area, #invoice-printable-area * { visibility: visible; }
+            #invoice-printable-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center sm:py-5">
+
+    <div class="hidden lg:flex fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-skybrand-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-goldbrand-400/15 rounded-full blur-3xl"></div>
+        <i class="fa-solid fa-sparkles text-goldbrand-400/40 text-3xl absolute top-20 left-1/4 sparkle-anim"></i>
+        <i class="fa-solid fa-star text-skybrand-400/30 text-xl absolute bottom-32 right-1/4 sparkle-anim sparkle-delay-1"></i>
+    </div>
+
+    <div id="app-shell" class="relative z-10 w-full sm:max-w-[460px] h-[100dvh] sm:h-[860px] sm:max-h-[94vh] bg-slate-50 sm:rounded-[2.5rem] sm:border-[6px] sm:border-royal-800 shadow-app-frame flex flex-col overflow-hidden">
+
+        <header class="relative bg-gradient-to-l from-royal-950 via-royal-900 to-royal-800 text-white px-4 pt-3.5 pb-3.5 shadow-lg shrink-0 z-20 rounded-b-3xl">
+            <span class="absolute top-2.5 left-16 text-goldbrand-400 text-xs sparkle-anim">✦</span>
+
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+                    <div class="relative w-11 h-11 rounded-2xl p-0.5 bg-gradient-to-tr from-goldbrand-500 via-goldbrand-300 to-skybrand-400 shadow-glow-gold shrink-0">
+                        <img src="./logo.jpg"
+                             alt="شعار سمر كلين"
+                             onerror="this.onerror=null; this.src='./logo.jpg';"
+                             class="w-10 h-10 rounded-[14px] object-cover bg-royal-900">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-royal-900 rounded-full"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-base font-black tracking-wide text-white leading-tight">سمر كلين</h1>
+                            <span class="bg-goldbrand-400 text-royal-950 text-[9px] font-black px-2 py-0.5 rounded-full">VIP</span>
+                        </div>
+                        <p class="text-[11px] text-skybrand-400 font-medium">لخدمات التنظيف المتكاملة</p>
+                    </div>
+                </div>
+
+                <a href="admin.html" class="bg-white/10 hover:bg-white/20 border border-skybrand-400/30 text-skybrand-300 text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    <span>بوابة الإدارة</span>
+                </a>
+            </div>
+        </header>
+
+        <div id="customer-app-container" class="flex-1 flex flex-col overflow-hidden">
+            <main id="main-scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-24 pt-3.5 px-4 space-y-4">
+
+                <section id="tab-home" class="tab-view space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="service-search-input" oninput="filterServicesBySearch(this.value)" placeholder="ابحث عن خدمة (تنظيف عميق، سجاد، تعقيم...)"
+                                   class="w-full bg-white border border-slate-200 rounded-2xl pr-9 pl-3 py-2.5 text-xs font-medium text-royal-900 focus:outline-none focus:border-skybrand-500 shadow-sm">
+                        </div>
+                        <button onclick="switchTab('bookings')" class="bg-royal-900 text-goldbrand-400 px-3 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm shrink-0 active:scale-95" title="رصيد نقاط الولاء">
+                            <i class="fa-solid fa-coins"></i>
+                            <span id="home-points-badge">250</span>
+                        </button>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-royal-950 via-royal-800 to-skybrand-600 text-white p-4 shadow-lg promo-sheen">
+                        <div class="absolute -left-8 -bottom-8 w-36 h-36 bg-skybrand-400/20 rounded-full blur-xl"></div>
+                        <span class="absolute top-2 left-3 text-goldbrand-300 text-sm sparkle-anim">✦</span>
+                        <span class="absolute bottom-3 right-1/3 text-goldbrand-400 text-xs sparkle-anim sparkle-delay-1">✦</span>
+
+                        <div class="relative z-10 flex items-center justify-between gap-3">
+                            <div class="flex-1 space-y-1.5">
+                                <span class="inline-flex items-center gap-1 bg-goldbrand-400 text-royal-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-crown text-[9px]"></i> عرض الترحيب الخاص
+                                </span>
+                                <h2 class="text-lg font-black leading-snug">
+                                    بيتك يلمع من جديد.. <br>
+                                    <span class="text-goldbrand-300">بخصم 20%</span> على أول طلب!
+                                </h2>
+                                <p class="text-[11px] text-slate-200 leading-relaxed">
+                                    فريق نسائي محترف ومدرب بأحدث معدات البخار ومواد التعقيم الآمنة 100%.
+                                </p>
+                                <div class="pt-1 flex flex-wrap items-center gap-2">
+                                    <button onclick="applyPromoAndBook()" class="bg-gradient-to-l from-goldbrand-400 to-goldbrand-500 hover:from-goldbrand-300 text-royal-950 font-black text-xs px-3.5 py-2 rounded-xl shadow-glow-gold transition active:scale-95 flex items-center gap-1.5">
+                                        <span>احجز الآن</span>
+                                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                                    </button>
+                                    <button onclick="copyPromoCode()" class="glass-dark text-white text-[11px] font-bold px-2.5 py-2 rounded-xl border border-dashed border-goldbrand-400/70 hover:bg-white/10 transition active:scale-95">
+                                        كود: <span class="text-goldbrand-300 font-black">SAMAR20</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="w-24 h-24 shrink-0 relative">
+                                <div class="absolute inset-0 bg-skybrand-400/30 rounded-full blur-md"></div>
+                                <img src="./logo.jpg"
+                                     alt="شخصية سمر كلين"
+                                     onerror="this.onerror=null; this.src='./logo.jpg';"
+                                     class="relative w-full h-full object-cover rounded-2xl border-2 border-goldbrand-400/80 shadow-xl">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-sm font-black text-royal-900 flex items-center gap-2">
+                                <span class="w-1.5 h-4 bg-skybrand-500 rounded-full"></span>
+                                خدمات سمر كلين المتميزة
+                            </h3>
+                            <button onclick="switchTab('book')" class="text-xs font-bold text-skybrand-600 hover:underline">
+                                حاسبة الأسعار <i class="fa-solid fa-calculator mr-0.5"></i>
+                            </button>
+                        </div>
+                        <div id="services-grid" class="grid grid-cols-2 gap-2.5"></div>
+                    </div>
+
+                    <div class="bg-gradient-to-l from-royal-900 to-royal-800 rounded-3xl p-4 text-white shadow-md border border-skybrand-500/30">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <span class="text-[10px] font-extrabold bg-skybrand-500/30 text-skybrand-300 px-2 py-0.5 rounded-full">جديد • باقات التوفير</span>
+                                <h4 class="text-sm font-black">اشترك شهرياً ووفر حتى <span class="text-goldbrand-400">20%</span></h4>
+                                <p class="text-[11px] text-slate-300">زيارات أسبوعية أو نصف شهرية منتظمة بأولوية حجز.</p>
+                            </div>
+                            <button onclick="selectPlanAndBook('monthly')" class="bg-goldbrand-400 text-royal-950 font-black text-xs px-3.5 py-2.5 rounded-xl shrink-0 shadow-glow-gold active:scale-95">
+                                اختر باقتك
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-black text-royal-900 mb-2.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-sparkles text-goldbrand-500"></i>
+                            لماذا يثق بنا +3,500 عميل؟
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-sky-50/80 border border-sky-100 rounded-2xl p-2.5 flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-royal-900 text-goldbrand-400 flex items-center justify-center shrink-0 text-xs">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-[11px] font-extrabold text-royal-900">فريق نسائي أمين</h4>
+                                    <p class="text-[10px] text-slate-500">تدريب عالي وخصوصية تامة</p>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-2.5 flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-goldbrand-500 text-royal-950 flex items-center justify-center shrink-0 text-xs">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-[11px] font-extrabold text-royal-900">مواد آمنة 100%</h4>
+                                    <p class="text-[10px] text-slate-500">معتمدة وآمنة للأطفال</p>
+                                </div>
+                            </div>
+                            <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-2.5 flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs">
+                                    <i class="fa-solid fa-medal"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-[11px] font-extrabold text-royal-900">ضمان الجودة</h4>
+                                    <p class="text-[10px] text-slate-500">إعادة مجانية لأي ملاحظة</p>
+                                </div>
+                            </div>
+                            <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-2.5 flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-skybrand-500 text-white flex items-center justify-center shrink-0 text-xs">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-[11px] font-extrabold text-royal-900">التزام بالموعد</h4>
+                                    <p class="text-[10px] text-slate-500">وصول دقيق بدون تأخير</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-book" class="tab-view hidden space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-black text-royal-900">حاسبة الأسعار والحجز الفوري</h2>
+                            <p class="text-[11px] text-slate-500">خصص طلبك وشاهد السعر النهائي مباشرة</p>
+                        </div>
+                        <span class="bg-sky-100 text-royal-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+                            تسعير شفاف
+                        </span>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-royal-900 text-goldbrand-400 text-[11px] font-black flex items-center justify-center">1</span>
+                            <h3 class="text-xs font-black text-royal-900">اختر نوع الخدمة</h3>
+                        </div>
+                        <div id="booking-service-options" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-royal-900 text-goldbrand-400 text-[11px] font-black flex items-center justify-center">2</span>
+                                <h3 class="text-xs font-black text-royal-900">نظام الزيارة (باقات التوفير)</h3>
+                            </div>
+                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">خصم تلقائي</span>
+                        </div>
+                        <div id="subscription-plans-grid" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-royal-900 text-goldbrand-400 text-[11px] font-black flex items-center justify-center">3</span>
+                                <h3 class="text-xs font-black text-royal-900">تفاصيل المنزل والمساحة</h3>
+                            </div>
+                            <span id="estimated-duration" class="text-[10px] font-bold text-skybrand-600 bg-sky-50 px-2 py-0.5 rounded-lg">
+                                <i class="fa-regular fa-clock ml-1"></i>المدة: 3 ساعات
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-sky-100 text-skybrand-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-bed"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-extrabold text-royal-900">الغرف والصالات</p>
+                                    <p class="text-[10px] text-slate-500">+120 ج.م للغرفة الإضافية</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="updateCounter('rooms', -1)" class="w-7 h-7 rounded-xl bg-white border border-slate-200 text-royal-900 font-bold active:scale-90 flex items-center justify-center">
+                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                </button>
+                                <span id="count-rooms" class="text-sm font-black text-royal-900 w-4 text-center">2</span>
+                                <button type="button" onclick="updateCounter('rooms', 1)" class="w-7 h-7 rounded-xl bg-royal-900 text-white font-bold active:scale-90 flex items-center justify-center">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-xl bg-amber-100 text-goldbrand-600 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-bath"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-extrabold text-royal-900">الحمامات والمطابخ</p>
+                                    <p class="text-[10px] text-slate-500">+90 ج.م للحمام الإضافي</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <button type="button" onclick="updateCounter('bathrooms', -1)" class="w-7 h-7 rounded-xl bg-white border border-slate-200 text-royal-900 font-bold active:scale-90 flex items-center justify-center">
+                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                </button>
+                                <span id="count-bathrooms" class="text-sm font-black text-royal-900 w-4 text-center">1</span>
+                                <button type="button" onclick="updateCounter('bathrooms', 1)" class="w-7 h-7 rounded-xl bg-royal-900 text-white font-bold active:scale-90 flex items-center justify-center">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="font-bold text-royal-900">المساحة التقريبية:</span>
+                                <span id="area-display" class="font-black text-skybrand-600">120 متر مربع</span>
+                            </div>
+                            <input type="range" id="area-slider" min="60" max="400" step="20" value="120" oninput="updateArea(this.value)"
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-skybrand-500">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-royal-900 text-goldbrand-400 text-[11px] font-black flex items-center justify-center">4</span>
+                            <h3 class="text-xs font-black text-royal-900">إضافات اختيارية</h3>
+                        </div>
+                        <div id="addons-list" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-royal-900 text-goldbrand-400 text-[11px] font-black flex items-center justify-center">5</span>
+                            <h3 class="text-xs font-black text-royal-900">الموعد والعنوان والدفع</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">تاريخ الزيارة *</label>
+                                <input type="date" id="book-date" required class="w-full text-xs font-bold text-royal-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-skybrand-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">الوقت المفضل *</label>
+                                <select id="book-time" class="w-full text-xs font-bold text-royal-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-skybrand-500">
+                                    <option value="09:00 صباحاً">09:00 صباحاً</option>
+                                    <option value="11:00 صباحاً" selected>11:00 صباحاً</option>
+                                    <option value="02:00 ظهراً">02:00 ظهراً</option>
+                                    <option value="05:00 مساءً">05:00 مساءً</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">الاسم بالكامل *</label>
+                                <input type="text" id="book-name" required placeholder="مثال: سارة محمود" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+                                <input type="tel" id="book-phone" required placeholder="010xxxxxxxx" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500 text-left" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-slate-600">العنوان بالتفصيل *</label>
+                                <button type="button" onclick="detectUserGPS()" id="gps-btn" class="text-[11px] font-extrabold text-skybrand-600 hover:text-skybrand-700 flex items-center gap-1 bg-sky-50 px-2 py-0.5 rounded-lg transition active:scale-95">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                    <span>تحديد موقعي GPS</span>
+                                </button>
+                            </div>
+                            <input type="text" id="book-address" required placeholder="المنطقة، اسم الشارع، رقم العمارة والشقة" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500">
+                            <p id="gps-link-preview" class="hidden text-[10px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
+                                <i class="fa-solid fa-map-pin"></i> <span>تم إرفاق إحداثيات خرائط جوجل بنجاح</span>
+                            </p>
+                        </div>
+
+                        <div class="space-y-2 pt-1 border-t border-slate-100">
+                            <div class="flex gap-2">
+                                <input type="text" id="promo-input" placeholder="كود الخصم (جرب SAMAR20)" class="flex-1 text-xs font-bold uppercase bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-goldbrand-500">
+                                <button type="button" onclick="applyPromoInput()" class="bg-royal-800 hover:bg-royal-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95">
+                                    تطبيق
+                                </button>
+                            </div>
+                            <p id="promo-status-msg" class="text-[11px] hidden"></p>
+
+                            <label class="flex items-center justify-between bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 cursor-pointer">
+                                <div class="flex items-center gap-2">
+                                    <input type="checkbox" id="use-loyalty-checkbox" onchange="toggleLoyaltyPoints(this.checked)" class="w-4 h-4 accent-goldbrand-500 rounded">
+                                    <div>
+                                        <span class="text-xs font-extrabold text-royal-900 block">استبدال نقاط الولاء (<span id="available-points-label">250</span> نقطة)</span>
+                                        <span class="text-[10px] text-slate-600">خصم فوري بقيمة <strong id="points-value-label">50</strong> ج.م</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-coins text-goldbrand-500 text-base"></i>
+                            </label>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white rounded-2xl p-4 space-y-1.5 shadow-md">
+                            <div class="flex justify-between text-xs text-slate-300">
+                                <span>الخدمة والغرف والمساحة:</span>
+                                <span id="summary-base" class="font-bold text-white">550 ج.م</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-slate-300">
+                                <span>الإضافات المختارة:</span>
+                                <span id="summary-addons" class="font-bold text-white">0 ج.م</span>
+                            </div>
+                            <div id="summary-plan-row" class="hidden flex justify-between text-xs text-skybrand-400">
+                                <span id="summary-plan-label">خصم الباقة الدورية:</span>
+                                <span id="summary-plan-discount" class="font-bold">- 0 ج.م</span>
+                            </div>
+                            <div id="summary-discount-row" class="hidden flex justify-between text-xs text-goldbrand-400">
+                                <span>خصم كود ترويجي (20%):</span>
+                                <span id="summary-discount" class="font-bold">- 0 ج.م</span>
+                            </div>
+                            <div id="summary-points-row" class="hidden flex justify-between text-xs text-emerald-400">
+                                <span>خصم استبدال نقاط الولاء:</span>
+                                <span id="summary-points-discount" class="font-bold">- 50 ج.م</span>
+                            </div>
+                            <div class="border-t border-white/15 pt-2 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-skybrand-400 block font-bold">الإجمالي النهائي</span>
+                                    <span class="text-[10px] text-emerald-300">+ ستكسب <strong id="earned-points-preview">55</strong> نقطة ولاء</span>
+                                </div>
+                                <div class="text-left">
+                                    <span id="summary-total" class="text-2xl font-black text-goldbrand-400">550</span>
+                                    <span class="text-xs font-bold text-white mr-1">ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="submit" class="w-full bg-gradient-to-l from-skybrand-500 to-skybrand-600 hover:from-skybrand-400 text-white font-black text-sm py-3.5 rounded-2xl shadow-glow-sky transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check text-goldbrand-300"></i>
+                                <span>تأكيد الحجز وإصدار الفاتورة</span>
+                            </button>
+
+                            <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-2.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold text-emerald-900 flex items-center gap-1">
+                                        <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+                                        رقم واتساب الاستقبال:
+                                    </span>
+                                    <select id="whatsapp-target-select" class="text-[11px] font-black bg-white border border-emerald-300 text-emerald-900 rounded-xl px-2.5 py-1 focus:outline-none">
+                                        <option value="201206707348" selected>01206707348 (الخط الرئيسي)</option>
+                                        <option value="201501817300">01501817300 (الخط الثاني)</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="sendBookingToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-2 active:scale-[0.98] shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>إرسال تفاصيل الطلب مباشرة عبر واتساب</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="tab-quality" class="tab-view hidden space-y-4">
+                    <div>
+                        <h2 class="text-base font-black text-royal-900">معايير الجودة ونتائجنا</h2>
+                        <p class="text-[11px] text-slate-500">شاهد الفرق بنفسك وتعرف على خطوات التنظيف الدقيقة</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-goldbrand-500"></i>
+                                اسحب للمقارنة: قبل وبعد التنظيف
+                            </h3>
+                            <div class="flex gap-1">
+                                <button onclick="switchBeforeAfterPreset('kitchen')" id="ba-btn-kitchen" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-royal-900 text-white">المطبخ</button>
+                                <button onclick="switchBeforeAfterPreset('sofa')" id="ba-btn-sofa" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">الكنب</button>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden select-none border border-slate-200 shadow-inner" id="ba-container">
+                            <div id="ba-after-layer" class="absolute inset-0 bg-gradient-to-br from-sky-100 via-white to-skybrand-400/30 flex flex-col items-center justify-center p-4 text-center">
+                                <div class="w-14 h-14 rounded-2xl bg-skybrand-500 text-white flex items-center justify-center text-2xl shadow-glow-sky mb-2">
+                                    <i id="ba-after-icon" class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <span class="bg-emerald-500 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">بعد سمر كلين ✨</span>
+                                <p id="ba-after-text" class="text-xs font-extrabold text-royal-900">لمعان فائق، تعقيم بالبخار، ورائحة منعشة تدوم</p>
+                            </div>
+
+                            <div id="ba-before-layer" class="absolute inset-0 bg-gradient-to-br from-stone-400 via-amber-900/40 to-stone-600 flex flex-col items-center justify-center p-4 text-center" style="clip-path: inset(0 0 0 50%);">
+                                <div class="w-14 h-14 rounded-2xl bg-stone-700 text-amber-200 flex items-center justify-center text-2xl mb-2">
+                                    <i id="ba-before-icon" class="fa-solid fa-smog"></i>
+                                </div>
+                                <span class="bg-stone-800 text-amber-200 text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">قبل التنظيف</span>
+                                <p id="ba-before-text" class="text-xs font-extrabold text-white">تراكم الدهون والأتربة والبقع الصعبة</p>
+                            </div>
+
+                            <div id="ba-divider" class="absolute top-0 bottom-0 w-1 bg-goldbrand-400 shadow-lg pointer-events-none" style="left: 50%;">
+                                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-royal-900 border-2 border-goldbrand-400 text-goldbrand-400 flex items-center justify-center text-xs shadow-md">
+                                    <i class="fa-solid fa-arrows-left-right"></i>
+                                </div>
+                            </div>
+
+                            <input type="range" min="5" max="95" value="50" oninput="updateBeforeAfterSlider(this.value)" aria-label="مقارنة قبل وبعد"
+                                   class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-check text-skybrand-500"></i>
+                                قائمة مهام الفريق لكل غرفة
+                            </h3>
+                            <span id="checklist-progress-badge" class="text-[10px] font-extrabold bg-sky-50 text-skybrand-600 px-2 py-0.5 rounded-full">
+                                18 نقطة فحص
+                            </span>
+                        </div>
+
+                        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                            <button onclick="renderChecklistRoom('kitchen')" id="chk-tab-kitchen" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-900 text-goldbrand-400 shrink-0 transition">المطبخ</button>
+                            <button onclick="renderChecklistRoom('bathroom')" id="chk-tab-bathroom" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0 transition">الحمامات</button>
+                            <button onclick="renderChecklistRoom('bedroom')" id="chk-tab-bedroom" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0 transition">غرف النوم</button>
+                            <button onclick="renderChecklistRoom('living')" id="chk-tab-living" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0 transition">الريسبشن</button>
+                        </div>
+
+                        <div id="checklist-items-container" class="space-y-2"></div>
+                    </div>
+                </section>
+
+                <section id="tab-bookings" class="tab-view hidden space-y-4">
+                    <div class="bg-gradient-to-l from-royal-950 via-royal-900 to-royal-800 rounded-3xl p-4 text-white shadow-md border border-goldbrand-400/30 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-goldbrand-300 flex items-center gap-1">
+                                <i class="fa-solid fa-crown"></i> برنامج مكافآت سمر كلين
+                            </span>
+                            <div class="flex items-baseline gap-1.5">
+                                <span id="wallet-points-display" class="text-2xl font-black text-goldbrand-400">250</span>
+                                <span class="text-xs text-slate-300 font-bold">نقطة متاحة</span>
+                            </div>
+                            <p class="text-[10px] text-slate-300">تساوي <strong id="wallet-egp-display" class="text-white">50 ج.م</strong> خصم على حجزك القادم</p>
+                        </div>
+                        <button onclick="switchTab('book')" class="bg-goldbrand-400 text-royal-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-glow-gold active:scale-95">
+                            استبدل الآن
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-black text-royal-900">سجل حجوزاتي والفواتير</h2>
+                        <button onclick="switchTab('book')" class="bg-skybrand-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm active:scale-95">
+                            <i class="fa-solid fa-plus"></i> حجز جديد
+                        </button>
+                    </div>
+
+                    <div class="flex gap-1.5 bg-slate-200/70 p-1 rounded-2xl text-[11px] font-extrabold">
+                        <button id="filter-all" onclick="filterBookings('all')" class="flex-1 py-1.5 rounded-xl bg-white text-royal-900 shadow-sm transition">الكل</button>
+                        <button id="filter-active" onclick="filterBookings('active')" class="flex-1 py-1.5 rounded-xl text-slate-600 transition">الجارية</button>
+                        <button id="filter-completed" onclick="filterBookings('completed')" class="flex-1 py-1.5 rounded-xl text-slate-600 transition">المكتملة</button>
+                    </div>
+
+                    <div id="bookings-list-container" class="space-y-3"></div>
+                </section>
+
+                <section id="tab-support" class="tab-view hidden space-y-4">
+                    <div class="bg-gradient-to-l from-royal-950 via-royal-900 to-royal-800 rounded-3xl p-4 text-white shadow-md border border-skybrand-400/30 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-black text-goldbrand-300 bg-white/10 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                                <i class="fa-solid fa-headset"></i> مركز خدمة عملاء سمر كلين
+                            </span>
+                            <h2 class="text-base font-black">كيف يمكننا مساعدتك اليوم؟</h2>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">فريق الدعم متواجد يومياً لمتابعة حجوزاتك والرد على استفساراتك وملاحظاتك.</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-goldbrand-400 text-royal-950 flex items-center justify-center text-xl shrink-0 shadow-glow-gold">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-phone-volume text-skybrand-500"></i>
+                                أرقام الاتصال وواتساب سمر كلين
+                            </h3>
+                            <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">استجابة فورية</span>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-500 block">الخط الأول (خدمة العملاء والحجز)</span>
+                                    <span class="text-sm font-black text-royal-900 tracking-wide" dir="ltr">01206707348</span>
+                                </div>
+                                <button type="button" onclick="copyPhoneNumber('01206707348')" class="bg-white hover:bg-amber-50 border border-slate-200 text-royal-900 text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
+                                    <i class="fa-regular fa-copy text-goldbrand-600"></i> نسخ
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="tel:01206707348" onclick="showToast('جاري الاتصال بالرقم 01206707348 📞', 'sky')" class="bg-skybrand-500 hover:bg-skybrand-600 text-white text-[11px] font-extrabold py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-solid fa-phone"></i> اتصال هاتفي
+                                </a>
+                                <a href="https://wa.me/201206707348?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B3%D9%85%D8%B1%20%D9%83%D9%84%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> واتساب
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-500 block">الخط الثاني (المتابعة والباقات الشهرية)</span>
+                                    <span class="text-sm font-black text-royal-900 tracking-wide" dir="ltr">01501817300</span>
+                                </div>
+                                <button type="button" onclick="copyPhoneNumber('01501817300')" class="bg-white hover:bg-amber-50 border border-slate-200 text-royal-900 text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition active:scale-95">
+                                    <i class="fa-regular fa-copy text-goldbrand-600"></i> نسخ
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="tel:01501817300" onclick="showToast('جاري الاتصال بالرقم 01501817300 📞', 'sky')" class="bg-royal-900 hover:bg-royal-800 text-white text-[11px] font-extrabold py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-solid fa-phone"></i> اتصال هاتفي
+                                </a>
+                                <a href="https://wa.me/201501817300?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B3%D9%85%D8%B1%20%D9%83%D9%84%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> واتساب
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="support-ticket-form" onsubmit="handleSupportTicketSubmit(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane text-goldbrand-500"></i>
+                                إرسال رسالة دعم أو استفسار سريع
+                            </h3>
+                            <span class="text-[10px] font-bold text-skybrand-600 bg-sky-50 px-2 py-0.5 rounded-full">مباشر</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">نوع الرسالة *</label>
+                                <select id="support-type" class="w-full text-xs font-bold text-royal-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-skybrand-500">
+                                    <option value="استفسار عن خدمة">استفسار عن خدمة</option>
+                                    <option value="تعديل موعد حجز">تعديل موعد حجز</option>
+                                    <option value="باقات الاشتراك">باقات الاشتراك</option>
+                                    <option value="ملاحظة أو شكوى">ملاحظة أو شكوى</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+                                <input type="tel" id="support-phone" required placeholder="010xxxxxxxx" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500 text-left" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">الاسم *</label>
+                            <input type="text" id="support-name" required placeholder="اكتب اسمك الكريم" class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">تفاصيل الرسالة أو الاستفسار *</label>
+                            <textarea id="support-message" rows="3" required placeholder="اكتب رسالتك هنا وسيتواصل معك فريق الدعم في أقرب وقت..." class="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-skybrand-500 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-l from-royal-900 to-royal-800 hover:from-royal-800 hover:to-royal-700 text-goldbrand-400 font-black text-xs py-3 rounded-2xl shadow-sm transition active:scale-[0.98] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>إرسال رسالة الدعم الآن</span>
+                        </button>
+                    </form>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clock-rotate-left text-skybrand-500"></i>
+                                سجل رسائل الدعم المرسلة
+                            </h3>
+                            <span id="support-tickets-count" class="text-[10px] font-extrabold bg-slate-100 text-royal-900 px-2 py-0.5 rounded-full">0 رسائل</span>
+                        </div>
+                        <div id="support-tickets-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2">
+                        <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-map-location-dot text-skybrand-500"></i>
+                            نطاق الخدمة والمدينة
+                        </h3>
+                        <select id="city-selector" onchange="changeUserCity(this.value)" class="w-full text-xs font-bold text-royal-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-skybrand-500">
+                            <option value="القاهرة">القاهرة الكبرى (التجمع، مدينة نصر، المعادي)</option>
+                            <option value="الجيزة">الجيزة (الشيخ زايد، أكتوبر، المهندسين)</option>
+                            <option value="الإسكندرية">الإسكندرية (سموحة، كفر عبده، سيدي جابر)</option>
+                            <option value="المنصورة">المنصورة والدلتا</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2">
+                        <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5 mb-1">
+                            <i class="fa-solid fa-circle-question text-goldbrand-500"></i>
+                            الأسئلة الشائعة
+                        </h3>
+                        <div id="faq-container" class="space-y-2"></div>
+                    </div>
+                </section>
+
+            </main>
+
+            <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-1.5 flex items-center justify-around z-30 shadow-[0_-8px_25px_rgba(10,37,64,0.08)]">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-2xl text-skybrand-600 transition-all">
+                    <div class="nav-icon-wrap w-9 h-6 rounded-xl bg-sky-100 flex items-center justify-center mb-0.5">
+                        <i class="fa-solid fa-house text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-black">الرئيسية</span>
+                </button>
+
+                <button onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-2xl text-slate-400 hover:text-royal-800 transition-all">
+                    <div class="nav-icon-wrap w-9 h-6 rounded-xl flex items-center justify-center mb-0.5">
+                        <i class="fa-solid fa-calculator text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-bold">احجز الآن</span>
+                </button>
+
+                <button onclick="switchTab('quality')" id="nav-quality" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-2xl text-slate-400 hover:text-royal-800 transition-all">
+                    <div class="nav-icon-wrap w-9 h-6 rounded-xl flex items-center justify-center mb-0.5">
+                        <i class="fa-solid fa-sparkles text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-bold">الجودة</span>
+                </button>
+
+                <button onclick="switchTab('bookings')" id="nav-bookings" class="nav-btn relative flex flex-col items-center justify-center py-1 px-2 rounded-2xl text-slate-400 hover:text-royal-800 transition-all">
+                    <span id="bookings-badge" class="hidden absolute top-0.5 right-2 w-4 h-4 bg-goldbrand-500 text-royal-950 text-[9px] font-black rounded-full flex items-center justify-center shadow-sm">0</span>
+                    <div class="nav-icon-wrap w-9 h-6 rounded-xl flex items-center justify-center mb-0.5">
+                        <i class="fa-solid fa-receipt text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-bold">حجوزاتي</span>
+                </button>
+
+                <button onclick="switchTab('support')" id="nav-support" class="nav-btn flex flex-col items-center justify-center py-1 px-2 rounded-2xl text-slate-400 hover:text-royal-800 transition-all">
+                    <div class="nav-icon-wrap w-9 h-6 rounded-xl flex items-center justify-center mb-0.5">
+                        <i class="fa-solid fa-headset text-xs"></i>
+                    </div>
+                    <span class="text-[10px] font-bold">الدعم</span>
+                </button>
+            </nav>
+        </div>
+
+        <div id="confirmation-modal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl border border-sky-100 space-y-3.5">
+                <div class="relative w-16 h-16 mx-auto">
+                    <div class="absolute inset-0 bg-emerald-400/20 rounded-full animate-ping"></div>
+                    <div class="relative w-16 h-16 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+                <div>
+                    <span id="modal-order-id" class="inline-block bg-sky-100 text-royal-900 text-xs font-black px-3 py-1 rounded-full mb-1.5">رقم الطلب: #SC-8492</span>
+                    <h3 class="text-lg font-black text-royal-900">تم تأكيد حجزك بنجاح!</h3>
+                    <p class="text-[11px] text-slate-500 mt-1">سيتواصل معك فريق <strong class="text-royal-900">سمر كلين</strong> خلال 15 دقيقة لتأكيد الموعد.</p>
+                </div>
+                <div id="modal-order-details" class="bg-slate-50 rounded-2xl p-3 text-right text-xs space-y-1.5 border border-slate-100"></div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="openInvoiceFromLastOrder()" class="bg-goldbrand-400 hover:bg-goldbrand-300 text-royal-950 font-black text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-invoice"></i> عرض الفاتورة
+                    </button>
+                    <button onclick="closeModalAndGoBookings()" class="bg-royal-900 hover:bg-royal-800 text-white font-bold text-xs py-2.5 rounded-xl transition">
+                        حجوزاتي
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="invoice-modal" class="hidden fixed inset-0 z-50 bg-royal-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+                <div id="invoice-printable-area" class="p-5 overflow-y-auto space-y-4 bg-white text-royal-950">
+                    <div class="flex items-center justify-between border-b-2 border-royal-900 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="./logo.jpg" alt="شعار سمر كلين" onerror="this.onerror=null; this.src='./logo.jpg';" class="w-11 h-11 rounded-xl object-cover border border-goldbrand-400">
+                            <div>
+                                <h3 class="text-base font-black text-royal-900">سمر كلين</h3>
+                                <p class="text-[10px] text-slate-500 font-bold">لخدمات التنظيف المتكاملة</p>
+                                <p class="text-[10px] text-skybrand-600 font-bold" dir="ltr">01206707348 / 01501817300</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <span class="bg-royal-900 text-goldbrand-400 text-[10px] font-black px-2.5 py-1 rounded-lg block">إيصال رسمي</span>
+                            <span id="inv-number" class="text-xs font-black text-royal-900 mt-1 block">#SC-0000</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1 border border-slate-100">
+                        <div class="flex justify-between"><span class="text-slate-500">العميل:</span><span id="inv-customer" class="font-extrabold">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">الهاتف:</span><span id="inv-phone" class="font-bold" dir="ltr">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">تاريخ الزيارة:</span><span id="inv-date" class="font-bold">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">الفريق المنفذ:</span><span id="inv-team" class="font-bold text-skybrand-600">-</span></div>
+                        <div class="pt-1 border-t border-slate-200"><span class="text-slate-500 block">العنوان:</span><span id="inv-address" class="font-bold text-[11px]">-</span></div>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between font-black text-royal-900 border-b border-slate-200 pb-1">
+                            <span>بيان الخدمة</span>
+                            <span>التفاصيل</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span id="inv-service" class="font-bold">-</span>
+                            <span id="inv-specs" class="text-slate-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">نظام الزيارة:</span>
+                            <span id="inv-plan" class="font-bold text-emerald-600">-</span>
+                        </div>
+                        <div id="inv-addons-box" class="text-[11px] text-slate-600 bg-sky-50/60 p-2 rounded-xl"></div>
+                    </div>
+
+                    <div class="bg-royal-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-skybrand-400 block">الإجمالي المدفوع / المستحق</span>
+                            <span class="text-[10px] text-slate-300">شامل كافة الرسوم والضرائب</span>
+                        </div>
+                        <div class="text-xl font-black text-goldbrand-400">
+                            <span id="inv-total">0</span> <small class="text-xs text-white">ج.م</small>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-[10px] text-slate-400 font-bold">شكراً لثقتكم في سمر كلين ✨ ضمان الرضا 100%</p>
+                </div>
+
+                <div class="no-print p-3 bg-slate-50 border-t border-slate-200 flex gap-2">
+                    <button onclick="window.print()" class="flex-1 bg-royal-900 hover:bg-royal-800 text-goldbrand-400 font-black text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> طباعة / حفظ PDF
+                    </button>
+                    <button onclick="document.getElementById('invoice-modal').classList.add('hidden')" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 rounded-xl">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast-notification" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-3 w-[90%] max-w-[400px]">
+            <div id="toast-box" class="bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-skybrand-400/40 flex items-center gap-2.5 text-xs font-bold">
+                <i id="toast-icon" class="fa-solid fa-sparkles text-goldbrand-400 text-sm"></i>
+                <span id="toast-text" class="flex-1">رسالة تنبيه</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COMPANY_WHATSAPP_PRIMARY = '201206707348';
+        const SERVICES_DATA = [
+            { id: 'regular', name: 'تنظيف شامل للمنازل', shortDesc: 'تنظيف يومي وأسبوعي متكامل لجميع الغرف والأرضيات', basePrice: 350, icon: 'fa-house-chimney-window', color: 'from-skybrand-500 to-skybrand-600', badge: 'الأكثر طلباً' },
+            { id: 'deep', name: 'تنظيف عميق للمطابخ والحمامات', shortDesc: 'إزالة الدهون الصعبة وتلميع السيراميك وتعقيم شامل', basePrice: 550, icon: 'fa-sparkles', color: 'from-royal-800 to-royal-950', badge: 'تنظيف فائق' },
+            { id: 'upholstery', name: 'تنظيف المفروشات والسجاد', shortDesc: 'غسيل بالبخار الحار للكنب والمراتب والسجاد وإزالة البقع', basePrice: 450, icon: 'fa-couch', color: 'from-amber-500 to-goldbrand-600', badge: 'بخار جاف' },
+            { id: 'sterilization', name: 'تعقيم وتطهير شامل', shortDesc: 'تعقيم طبي آمن ضد الفيروسات والبكتيريا برذاذ الضباب', basePrice: 300, icon: 'fa-spray-can-sparkles', color: 'from-emerald-500 to-teal-600', badge: 'آمن 100%' },
+            { id: 'post_construction', name: 'تنظيف ما بعد التشطيب', shortDesc: 'إزالة بقايا الدهانات والغبار وتلميع الواجهات والأرضيات', basePrice: 850, icon: 'fa-paint-roller', color: 'from-indigo-600 to-royal-900', badge: 'معدات ثقيلة' },
+            { id: 'facades', name: 'تنظيف الواجهات والزجاج', shortDesc: 'تلميع الواجهات الزجاجية والشرفات بأدوات متخصصة', basePrice: 400, icon: 'fa-building', color: 'from-cyan-600 to-royal-800', badge: 'لمعان كريستال' }
+        ];
+
+        const SUBSCRIPTION_PLANS = [
+            { id: 'once', name: 'زيارة واحدة', discount: 0, badge: 'بدون التزام' },
+            { id: 'weekly', name: 'اشتراك أسبوعي', discount: 0.10, badge: 'خصم 10%' },
+            { id: 'biweekly', name: 'نصف شهري', discount: 0.15, badge: 'خصم 15%' },
+            { id: 'monthly', name: 'اشتراك شهري', discount: 0.20, badge: 'وفر 20%' }
+        ];
+
+        const ADDONS_DATA = [
+            { id: 'fridge', name: 'تنظيف وتعقيم الثلاجة', price: 80, icon: 'fa-snowflake' },
+            { id: 'oven', name: 'تنظيف الفرن والبوتاجاز', price: 90, icon: 'fa-fire-burner' },
+            { id: 'windows', name: 'تلميع النوافذ والشرفات', price: 100, icon: 'fa-window-maximize' },
+            { id: 'ironing', name: 'كي وترتيب الملابس (ساعة)', price: 75, icon: 'fa-shirt' },
+            { id: 'supplies', name: 'توفير مواد التنظيف كاملة', price: 110, icon: 'fa-pump-soap' },
+            { id: 'balcony', name: 'غسيل وتنظيف البلكونات', price: 65, icon: 'fa-sun' }
+        ];
+
+        const CHECKLIST_DATA = {
+            kitchen: [
+                'إزالة الدهون المتراكمة من الشفاط والبوتاجاز والفرن',
+                'تنظيف وتلميع أسطح الرخام والسيراميك والحوائط',
+                'غسيل وتطهير الحوض وصنابير المياه وإزالة التكلسات',
+                'تنظيف الخزائن من الخارج وتعقيم الثلاجة والميكروويف',
+                'كنس ومسح الأرضيات بمطهرات آمنة ومعطرة'
+            ],
+            bathroom: [
+                'تعقيم وتطهير الأحواض والمراحيض والبانيو بمواد طبية',
+                'تلميع المرايا والزجاج والكروم لإزالة بقع المياه',
+                'فرك فواصل السيراميك وإزالة أي اصفرار أو ترسبات',
+                'تنظيف فتحات التهوية وتغيير أكياس القمامة وتعطير الجو'
+            ],
+            bedroom: [
+                'ترتيب الأسرة وتغيير الملاءات وتهوية الغرفة بالكامل',
+                'إزالة الأتربة من الأثاث والدواليب والنجف والستائر',
+                'تلميع المرايا والزجاج والنوافذ من الداخل والخارج',
+                'تنظيف الأرضيات والسجاد بالمكنسة الكهربائية وتعطيرها'
+            ],
+            living: [
+                'تنظيف الكنب والمجالس بالمكنسة وإزالة البقع السطحية',
+                'تلميع الطاولات الخشبية والزجاجية والتحف والديكورات',
+                'تنظيف شاشات التلفاز والأجهزة الإلكترونية بعناية',
+                'غسيل وتلميع البلكونة والأرضيات بالكامل'
+            ]
+        };
+
+        const ORDER_STATUSES = [
+            { value: 'pending', label: 'قيد المراجعة', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200', icon: 'fa-hourglass-half' },
+            { value: 'confirmed', label: 'تم التأكيد', badgeClass: 'bg-sky-100 text-skybrand-700 border-sky-200', icon: 'fa-thumbs-up' },
+            { value: 'onway', label: 'الفريق في الطريق', badgeClass: 'bg-indigo-100 text-indigo-700 border-indigo-200', icon: 'fa-truck-fast' },
+            { value: 'completed', label: 'مكتمل', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', icon: 'fa-circle-check' },
+            { value: 'cancelled', label: 'ملغي', badgeClass: 'bg-rose-100 text-rose-700 border-rose-200', icon: 'fa-circle-xmark' }
+        ];
+
+        const FAQ_DATA = [
+            { q: 'هل توفرون مواد ومعدات التنظيف أم يجب توفرها بالمنزل؟', a: 'نوفر كافة مواد التنظيف الآمنة والمعدات الحديثة عند اختيار إضافة "توفير مواد التنظيف"، أو نستخدم أدواتكم الخاصة حسب رغبتكم.' },
+            { q: 'هل فريق العمل من السيدات فقط؟', a: 'نعم، نوفر فريق عمل نسائي مصري محترف ومدرب على أعلى مستوى من الأمانة والخصوصية.' },
+            { q: 'كيف أستفيد من نقاط الولاء؟', a: 'مع كل طلب تحصل على 10% من قيمة الفاتورة كنقاط ولاء (كل 5 نقاط = 1 ج.م خصم فوري على طلبك التالي).' },
+            { q: 'ما هي أرقام الاتصال المباشر وواتساب الشركة؟', a: 'يمكنكم التواصل معنا هاتفياً أو عبر واتساب طوال أيام الأسبوع على الرقمين: 01206707348 و 01501817300.' }
+        ];
+
+        let appState = {
+            currentTab: 'home',
+            selectedServiceId: 'regular',
+            selectedPlanId: 'once',
+            rooms: 2,
+            bathrooms: 1,
+            area: 120,
+            selectedAddons: [],
+            promoApplied: false,
+            useLoyaltyPoints: false,
+            loyaltyPoints: 250,
+            gpsLink: '',
+            bookingsFilter: 'all',
+            bookings: [],
+            supportTickets: [],
+            lastCreatedOrderId: null
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            setDefaultBookingDate();
+            renderServicesGrid();
+            renderSubscriptionPlans();
+            renderBookingServiceOptions();
+            renderAddonsList();
+            renderChecklistRoom('kitchen');
+            renderFAQ();
+            renderSupportTickets();
+            updatePointsUI();
+            recalculatePrice();
+            renderBookingsList();
+        });
+
+        function loadSavedData() {
+            try {
+                const savedBookings = localStorage.getItem('samar_clean_bookings_v2');
+                const savedPoints = localStorage.getItem('samar_clean_points_v2');
+                const savedTickets = localStorage.getItem('samar_clean_support_tickets_v1');
+                if (savedPoints !== null) appState.loyaltyPoints = parseInt(savedPoints, 10);
+                if (savedTickets) appState.supportTickets = JSON.parse(savedTickets);
+
+                if (savedBookings) {
+                    appState.bookings = JSON.parse(savedBookings);
+                } else {
+                    appState.bookings = [
+                        {
+                            id: 'SC-8105',
+                            serviceName: 'تنظيف شامل للمنازل',
+                            planName: 'اشتراك شهري (خصم 20%)',
+                            date: '2026-12-12',
+                            time: '11:00 صباحاً',
+                            rooms: 3,
+                            bathrooms: 2,
+                            area: 160,
+                            addons: ['تلميع النوافذ والشرفات'],
+                            totalPrice: 680,
+                            status: 'onway',
+                            assignedTeam: 'فريق سمر 1 (تنظيف شامل)',
+                            rating: 0,
+                            customerName: 'أ. نهى عبد الرحمن',
+                            customerPhone: '01012345678',
+                            address: 'التجمع الخامس، شارع التسعين الشمالي',
+                            gpsLink: ''
+                        },
+                        {
+                            id: 'SC-7941',
+                            serviceName: 'تنظيف عميق للمطابخ والحمامات',
+                            planName: 'زيارة واحدة',
+                            date: '2026-12-02',
+                            time: '02:00 ظهراً',
+                            rooms: 2,
+                            bathrooms: 2,
+                            area: 140,
+                            addons: ['تنظيف الفرن والبوتاجاز', 'توفير مواد التنظيف كاملة'],
+                            totalPrice: 960,
+                            status: 'completed',
+                            assignedTeam: 'فريق ندى 2 (تنظيف عميق)',
+                            rating: 5,
+                            customerName: 'م. كريم محمود',
+                            customerPhone: '01198765432',
+                            address: 'مدينة نصر، عباس العقاد',
+                            gpsLink: ''
+                        }
+                    ];
+                    saveAllToStorage();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function saveAllToStorage() {
+            localStorage.setItem('samar_clean_bookings_v2', JSON.stringify(appState.bookings));
+            localStorage.setItem('samar_clean_points_v2', String(appState.loyaltyPoints));
+            localStorage.setItem('samar_clean_support_tickets_v1', JSON.stringify(appState.supportTickets));
+            updateBookingsBadge();
+            updatePointsUI();
+        }
+
+        function switchTab(tabId) {
+            const validTabs = ['home', 'book', 'quality', 'bookings', 'support'];
+            const targetTabId = validTabs.includes(tabId) ? tabId : 'home';
+            appState.currentTab = targetTabId;
+
+            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`tab-${targetTabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-skybrand-600');
+                btn.classList.add('text-slate-400');
+                const iconWrap = btn.querySelector('.nav-icon-wrap');
+                if (iconWrap) iconWrap.classList.remove('bg-sky-100');
+                const labelEl = btn.querySelector('span:last-child');
+                if (labelEl) labelEl.classList.replace('font-black', 'font-bold');
+            });
+
+            const activeBtn = document.getElementById(`nav-${targetTabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-skybrand-600');
+                const activeIconWrap = activeBtn.querySelector('.nav-icon-wrap');
+                if (activeIconWrap) activeIconWrap.classList.add('bg-sky-100');
+                const activeLabel = activeBtn.querySelector('span:last-child');
+                if (activeLabel) activeLabel.classList.replace('font-bold', 'font-black');
+            }
+
+            if (targetTabId === 'bookings') {
+                loadSavedData();
+                renderBookingsList();
+            }
+
+            const scrollContainer = document.getElementById('main-scroll-container');
+            if (scrollContainer) scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderServicesGrid(filterText = '') {
+            const grid = document.getElementById('services-grid');
+            const filtered = SERVICES_DATA.filter(s => s.name.includes(filterText) || s.shortDesc.includes(filterText));
+            grid.innerHTML = filtered.map(service => `
+                <div onclick="selectServiceAndBook('${service.id}')"
+                     class="group bg-white rounded-3xl p-3 border border-slate-100 shadow-sm hover:border-skybrand-400 transition-all cursor-pointer flex flex-col justify-between active:scale-[0.97]">
+                    <div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br ${service.color} text-white flex items-center justify-center text-base shadow-sm">
+                                <i class="fa-solid ${service.icon}"></i>
+                            </div>
+                            <span class="text-[9px] font-black bg-slate-100 text-royal-800 px-2 py-0.5 rounded-full">
+                                ${service.badge}
+                            </span>
+                        </div>
+                        <h4 class="text-xs font-black text-royal-900 leading-snug mb-1">${service.name}</h4>
+                        <p class="text-[10px] text-slate-500 leading-relaxed line-clamp-2">${service.shortDesc}</p>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-black text-skybrand-600">من ${service.basePrice} ج.م</span>
+                        <span class="w-5 h-5 rounded-full bg-sky-50 text-skybrand-600 flex items-center justify-center text-[9px] group-hover:bg-skybrand-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterServicesBySearch(val) {
+            renderServicesGrid(val.trim());
+        }
+
+        function selectServiceAndBook(serviceId) {
+            appState.selectedServiceId = serviceId;
+            renderBookingServiceOptions();
+            recalculatePrice();
+            switchTab('book');
+        }
+
+        function selectPlanAndBook(planId) {
+            appState.selectedPlanId = planId;
+            renderSubscriptionPlans();
+            recalculatePrice();
+            switchTab('book');
+            showToast('تم اختيار باقة الاشتراك الشهري بخصم 20% 🎉', 'gold');
+        }
+
+        function renderBookingServiceOptions() {
+            const container = document.getElementById('booking-service-options');
+            container.innerHTML = SERVICES_DATA.map(srv => {
+                const isSelected = srv.id === appState.selectedServiceId;
+                return `
+                    <button type="button" onclick="chooseBookingService('${srv.id}')"
+                            class="text-right p-2.5 rounded-2xl border-2 transition-all flex flex-col justify-between ${
+                                isSelected ? 'border-skybrand-500 bg-sky-50/70' : 'border-slate-100 bg-slate-50/60'
+                            }">
+                        <div class="flex items-center justify-between w-full mb-1">
+                            <i class="fa-solid ${srv.icon} ${isSelected ? 'text-skybrand-600' : 'text-slate-400'} text-xs"></i>
+                            <span class="text-[10px] font-black text-skybrand-600">${srv.basePrice} ج.م</span>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-royal-900 leading-tight block">${srv.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function chooseBookingService(id) {
+            appState.selectedServiceId = id;
+            renderBookingServiceOptions();
+            recalculatePrice();
+        }
+
+        function renderSubscriptionPlans() {
+            const container = document.getElementById('subscription-plans-grid');
+            container.innerHTML = SUBSCRIPTION_PLANS.map(plan => {
+                const isSelected = plan.id === appState.selectedPlanId;
+                return `
+                    <button type="button" onclick="chooseSubscriptionPlan('${plan.id}')"
+                            class="p-2.5 rounded-2xl border-2 text-right transition-all flex items-center justify-between ${
+                                isSelected ? 'border-goldbrand-500 bg-amber-50/80 shadow-sm' : 'border-slate-100 bg-slate-50'
+                            }">
+                        <div>
+                            <span class="text-xs font-black text-royal-900 block">${plan.name}</span>
+                            <span class="text-[10px] font-bold ${plan.discount > 0 ? 'text-emerald-600' : 'text-slate-400'}">${plan.badge}</span>
+                        </div>
+                        <span class="w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'bg-goldbrand-500 border-goldbrand-500 text-royal-950' : 'border-slate-300'}">
+                            ${isSelected ? '<i class="fa-solid fa-check text-[9px]"></i>' : ''}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function chooseSubscriptionPlan(planId) {
+            appState.selectedPlanId = planId;
+            renderSubscriptionPlans();
+            recalculatePrice();
+        }
+
+        function updateCounter(type, delta) {
+            if (type === 'rooms') {
+                appState.rooms = Math.max(1, Math.min(10, appState.rooms + delta));
+                document.getElementById('count-rooms').textContent = appState.rooms;
+            } else if (type === 'bathrooms') {
+                appState.bathrooms = Math.max(1, Math.min(8, appState.bathrooms + delta));
+                document.getElementById('count-bathrooms').textContent = appState.bathrooms;
+            }
+            recalculatePrice();
+        }
+
+        function updateArea(val) {
+            appState.area = parseInt(val, 10);
+            document.getElementById('area-display').textContent = `${appState.area} متر مربع`;
+            recalculatePrice();
+        }
+
+        function renderAddonsList() {
+            const container = document.getElementById('addons-list');
+            container.innerHTML = ADDONS_DATA.map(addon => {
+                const isChecked = appState.selectedAddons.includes(addon.id);
+                return `
+                    <button type="button" onclick="toggleAddon('${addon.id}')"
+                            class="p-2 rounded-2xl border text-right transition-all flex items-center justify-between gap-1.5 ${
+                                isChecked ? 'border-goldbrand-500 bg-amber-50/70 text-royal-900' : 'border-slate-100 bg-slate-50 text-slate-700'
+                            }">
+                        <div class="truncate">
+                            <span class="text-[11px] font-bold block truncate">${addon.name}</span>
+                            <span class="text-[10px] font-black text-skybrand-600">+${addon.price} ج.م</span>
+                        </div>
+                        <span class="w-4 h-4 rounded-md border shrink-0 flex items-center justify-center ${isChecked ? 'bg-goldbrand-500 border-goldbrand-500 text-royal-950' : 'border-slate-300 bg-white'}">
+                            ${isChecked ? '<i class="fa-solid fa-check text-[9px]"></i>' : ''}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleAddon(addonId) {
+            const idx = appState.selectedAddons.indexOf(addonId);
+            if (idx > -1) appState.selectedAddons.splice(idx, 1);
+            else appState.selectedAddons.push(addonId);
+            renderAddonsList();
+            recalculatePrice();
+        }
+
+        function toggleLoyaltyPoints(checked) {
+            appState.useLoyaltyPoints = checked;
+            recalculatePrice();
+        }
+
+        function updatePointsUI() {
+            const egpVal = Math.floor(appState.loyaltyPoints / 5);
+            document.getElementById('home-points-badge').textContent = appState.loyaltyPoints;
+            document.getElementById('wallet-points-display').textContent = appState.loyaltyPoints;
+            document.getElementById('wallet-egp-display').textContent = `${egpVal} ج.م`;
+            document.getElementById('available-points-label').textContent = appState.loyaltyPoints;
+            document.getElementById('points-value-label').textContent = egpVal;
+        }
+
+        function recalculatePrice() {
+            const service = SERVICES_DATA.find(s => s.id === appState.selectedServiceId) || SERVICES_DATA[0];
+            const plan = SUBSCRIPTION_PLANS.find(p => p.id === appState.selectedPlanId) || SUBSCRIPTION_PLANS[0];
+
+            const baseTotal = service.basePrice + ((appState.rooms - 1) * 120) + ((appState.bathrooms - 1) * 90) + (appState.area > 120 ? Math.round((appState.area - 120) / 20) * 35 : 0);
+            const addonsTotal = appState.selectedAddons.reduce((sum, id) => {
+                const item = ADDONS_DATA.find(a => a.id === id);
+                return sum + (item ? item.price : 0);
+            }, 0);
+
+            const subtotal = baseTotal + addonsTotal;
+            const planDiscount = Math.round(subtotal * plan.discount);
+            const promoDiscount = appState.promoApplied ? Math.round((subtotal - planDiscount) * 0.20) : 0;
+            const pointsDiscount = appState.useLoyaltyPoints ? Math.min(Math.floor(appState.loyaltyPoints / 5), subtotal - planDiscount - promoDiscount) : 0;
+
+            const finalTotal = Math.max(100, subtotal - planDiscount - promoDiscount - pointsDiscount);
+            const earnedPoints = Math.round(finalTotal * 0.10);
+
+            const estHours = Math.min(9, Math.max(2, Math.round(2 + (appState.rooms * 0.6) + (appState.bathrooms * 0.5))));
+            document.getElementById('estimated-duration').innerHTML = `<i class="fa-regular fa-clock ml-1"></i>المدة: ${estHours} ساعات`;
+
+            document.getElementById('summary-base').textContent = `${baseTotal} ج.م`;
+            document.getElementById('summary-addons').textContent = `${addonsTotal} ج.م`;
+
+            const planRow = document.getElementById('summary-plan-row');
+            if (planDiscount > 0) {
+                planRow.classList.remove('hidden');
+                document.getElementById('summary-plan-label').textContent = `${plan.name} (${plan.badge}):`;
+                document.getElementById('summary-plan-discount').textContent = `- ${planDiscount} ج.م`;
+            } else {
+                planRow.classList.add('hidden');
+            }
+
+            const promoRow = document.getElementById('summary-discount-row');
+            if (promoDiscount > 0) {
+                promoRow.classList.remove('hidden');
+                document.getElementById('summary-discount').textContent = `- ${promoDiscount} ج.م`;
+            } else {
+                promoRow.classList.add('hidden');
+            }
+
+            const pointsRow = document.getElementById('summary-points-row');
+            if (pointsDiscount > 0) {
+                pointsRow.classList.remove('hidden');
+                document.getElementById('summary-points-discount').textContent = `- ${pointsDiscount} ج.م`;
+            } else {
+                pointsRow.classList.add('hidden');
+            }
+
+            document.getElementById('summary-total').textContent = finalTotal;
+            document.getElementById('earned-points-preview').textContent = earnedPoints;
+
+            return {
+                serviceName: service.name,
+                planFullLabel: plan.discount > 0 ? `${plan.name} (${plan.badge})` : plan.name,
+                finalTotal,
+                earnedPoints,
+                pointsUsed: appState.useLoyaltyPoints ? pointsDiscount * 5 : 0
+            };
+        }
+
+        function detectUserGPS() {
+            const btn = document.getElementById('gps-btn');
+            if (!navigator.geolocation) {
+                showToast('متصفحك لا يدعم تحديد الموقع الجغرافي', 'error');
+                return;
+            }
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري التحديد...</span>`;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    appState.gpsLink = `https://maps.google.com/?q=${lat},${lng}`;
+                    const addrInput = document.getElementById('book-address');
+                    if (!addrInput.value) addrInput.value = `موقع محدد عبر GPS (${lat}, ${lng})`;
+                    document.getElementById('gps-link-preview').classList.remove('hidden');
+                    btn.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> <span class="text-emerald-600">تم التحديد</span>`;
+                    showToast('تم التقاط إحداثيات موقعك بنجاح 📍', 'sky');
+                },
+                () => {
+                    btn.innerHTML = `<i class="fa-solid fa-location-crosshairs"></i> <span>تحديد موقعي GPS</span>`;
+                    showToast('تعذر الوصول للموقع، يرجى كتابة العنوان يدوياً', 'error');
+                }
+            );
+        }
+
+        function sendBookingToWhatsApp() {
+            const pricing = recalculatePrice();
+            const name = document.getElementById('book-name').value.trim() || 'عميل جديد';
+            const phone = document.getElementById('book-phone').value.trim() || 'غير محدد';
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const address = document.getElementById('book-address').value.trim() || 'غير محدد';
+            const selectEl = document.getElementById('whatsapp-target-select');
+            const targetWhatsApp = selectEl ? selectEl.value : COMPANY_WHATSAPP_PRIMARY;
+
+            const msg = `مرحباً *سمر كلين* ✨\nأرغب في حجز خدمة تنظيف:\n• *الخدمة:* ${pricing.serviceName}\n• *النظام:* ${pricing.planFullLabel}\n• *التفاصيل:* ${appState.rooms} غرف، ${appState.bathrooms} حمام (${appState.area} م²)\n• *الموعد:* ${date} الساعة ${time}\n• *الاسم:* ${name} (${phone})\n• *العنوان:* ${address}\n${appState.gpsLink ? `• *رابط الخريطة:* ${appState.gpsLink}\n` : ''}• *الإجمالي التقديري:* ${pricing.finalTotal} ج.م`;
+            window.open(`https://wa.me/${targetWhatsApp}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function copyPhoneNumber(phoneNumber) {
+            const tempInput = document.createElement('input');
+            tempInput.value = phoneNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ الرقم ${phoneNumber} بنجاح 📋`, 'gold');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const address = document.getElementById('book-address').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast('يرجى إدخال جميع البيانات المطلوبة', 'error');
+                return;
+            }
+
+            const pricing = recalculatePrice();
+            const orderId = 'SC-' + Math.floor(1000 + Math.random() * 9000);
+            const addonNames = appState.selectedAddons.map(id => ADDONS_DATA.find(a => a.id === id)?.name).filter(Boolean);
+
+            appState.loyaltyPoints = Math.max(0, appState.loyaltyPoints - pricing.pointsUsed) + pricing.earnedPoints;
+            appState.useLoyaltyPoints = false;
+            document.getElementById('use-loyalty-checkbox').checked = false;
+
+            const newBooking = {
+                id: orderId,
+                serviceName: pricing.serviceName,
+                planName: pricing.planFullLabel,
+                date,
+                time,
+                rooms: appState.rooms,
+                bathrooms: appState.bathrooms,
+                area: appState.area,
+                addons: addonNames,
+                totalPrice: pricing.finalTotal,
+                status: 'pending',
+                assignedTeam: 'لم يتم التعيين بعد',
+                rating: 0,
+                customerName: name,
+                customerPhone: phone,
+                address,
+                gpsLink: appState.gpsLink
+            };
+
+            appState.bookings.unshift(newBooking);
+            appState.lastCreatedOrderId = orderId;
+            saveAllToStorage();
+
+            document.getElementById('modal-order-id').textContent = `رقم الطلب: #${orderId}`;
+            document.getElementById('modal-order-details').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">الخدمة:</span><span class="font-extrabold text-royal-900">${newBooking.serviceName}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">الموعد:</span><span class="font-bold text-royal-900">${date} (${time})</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">نقاط مكتسبة:</span><span class="font-bold text-emerald-600">+${pricing.earnedPoints} نقطة</span></div>
+                <div class="flex justify-between border-t border-slate-200 pt-1.5 mt-1"><span class="text-slate-500">الإجمالي:</span><span class="font-black text-skybrand-600 text-sm">${pricing.finalTotal} ج.م</span></div>
+            `;
+
+            document.getElementById('confirmation-modal').classList.remove('hidden');
+            recalculatePrice();
+            renderBookingsList();
+        }
+
+        function closeModalAndGoBookings() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+            switchTab('bookings');
+        }
+
+        function openInvoiceFromLastOrder() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+            if (appState.lastCreatedOrderId) openInvoiceModal(appState.lastCreatedOrderId);
+        }
+
+        function openInvoiceModal(orderId) {
+            const order = appState.bookings.find(b => b.id === orderId);
+            if (!order) return;
+
+            document.getElementById('inv-number').textContent = `#${order.id}`;
+            document.getElementById('inv-customer').textContent = order.customerName || 'عميل سمر كلين';
+            document.getElementById('inv-phone').textContent = order.customerPhone || '01206707348 / 01501817300';
+            document.getElementById('inv-date').textContent = `${order.date} | ${order.time}`;
+            document.getElementById('inv-team').textContent = order.assignedTeam || 'فريق سمر كلين';
+            document.getElementById('inv-address').textContent = order.address;
+            document.getElementById('inv-service').textContent = order.serviceName;
+            document.getElementById('inv-specs').textContent = `${order.rooms} غرف، ${order.bathrooms} حمام (${order.area} م²)`;
+            document.getElementById('inv-plan').textContent = order.planName || 'زيارة واحدة';
+            document.getElementById('inv-total').textContent = order.totalPrice;
+
+            const addonsBox = document.getElementById('inv-addons-box');
+            if (order.addons && order.addons.length > 0) {
+                addonsBox.innerHTML = `<strong>الإضافات:</strong> ${order.addons.join(' • ')}`;
+                addonsBox.classList.remove('hidden');
+            } else {
+                addonsBox.classList.add('hidden');
+            }
+
+            document.getElementById('invoice-modal').classList.remove('hidden');
+        }
+
+        function updateBeforeAfterSlider(val) {
+            document.getElementById('ba-before-layer').style.clipPath = `inset(0 0 0 ${val}%)`;
+            document.getElementById('ba-divider').style.left = `${val}%`;
+        }
+
+        function switchBeforeAfterPreset(type) {
+            const btnK = document.getElementById('ba-btn-kitchen');
+            const btnS = document.getElementById('ba-btn-sofa');
+            if (type === 'kitchen') {
+                btnK.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-royal-900 text-white';
+                btnS.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+                document.getElementById('ba-after-text').textContent = 'لمعان فائق للرخام والشفاط وإزالة الدهون بالبخار';
+                document.getElementById('ba-before-text').textContent = 'تراكم الدهون الصعبة والأتربة على الأسطح والأفران';
+            } else {
+                btnS.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-royal-900 text-white';
+                btnK.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+                document.getElementById('ba-after-text').textContent = 'استعادة ألوان الكنب والسجاد وتعقيمه برائحة منعشة';
+                document.getElementById('ba-before-text').textContent = 'بقع القهوة والأتربة المتغلغلة في أنسجة المفروشات';
+            }
+        }
+
+        function renderChecklistRoom(roomKey) {
+            ['kitchen', 'bathroom', 'bedroom', 'living'].forEach(k => {
+                const btn = document.getElementById(`chk-tab-${k}`);
+                btn.className = k === roomKey
+                    ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-900 text-goldbrand-400 shrink-0 transition'
+                    : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 shrink-0 transition';
+            });
+
+            const items = CHECKLIST_DATA[roomKey] || [];
+            document.getElementById('checklist-items-container').innerHTML = items.map(text => `
+                <div class="flex items-start gap-2.5 p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-[10px] mt-0.5">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span class="text-xs font-bold text-royal-900 leading-relaxed">${text}</span>
+                </div>
+            `).join('');
+        }
+
+        function updateBookingsBadge() {
+            const activeCount = appState.bookings.filter(b => ['pending', 'confirmed', 'onway'].includes(b.status)).length;
+            const badge = document.getElementById('bookings-badge');
+            if (activeCount > 0) {
+                badge.textContent = activeCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function filterBookings(type) {
+            appState.bookingsFilter = type;
+            ['all', 'active', 'completed'].forEach(f => {
+                document.getElementById(`filter-${f}`).className = f === type
+                    ? 'flex-1 py-1.5 rounded-xl bg-white text-royal-900 shadow-sm transition'
+                    : 'flex-1 py-1.5 rounded-xl text-slate-600 transition';
+            });
+            renderBookingsList();
+        }
+
+        function renderBookingsList() {
+            updateBookingsBadge();
+            const container = document.getElementById('bookings-list-container');
+            let filtered = appState.bookings;
+            if (appState.bookingsFilter === 'active') {
+                filtered = appState.bookings.filter(b => ['pending', 'confirmed', 'onway'].includes(b.status));
+            } else if (appState.bookingsFilter === 'completed') {
+                filtered = appState.bookings.filter(b => b.status === 'completed');
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-100 text-xs text-slate-500">لا توجد حجوزات مطابقة حالياً</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => {
+                const st = ORDER_STATUSES.find(s => s.value === b.status) || ORDER_STATUSES[0];
+                const starsHtml = [1, 2, 3, 4, 5].map(star => `
+                    <button type="button" onclick="rateBooking('${b.id}', ${star})" class="text-sm ${star <= b.rating ? 'text-goldbrand-400' : 'text-slate-300'}">
+                        <i class="fa-solid fa-star"></i>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-black text-skybrand-600">#${b.id} • ${b.planName || 'زيارة واحدة'}</span>
+                                <h4 class="text-xs font-black text-royal-900">${b.serviceName}</h4>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full border ${st.badgeClass}">
+                                <i class="fa-solid ${st.icon}"></i> ${st.label}
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-2.5 text-[11px] space-y-1 text-slate-600">
+                            <div><i class="fa-regular fa-calendar text-skybrand-500 ml-1"></i> ${b.date} — <strong>${b.time}</strong></div>
+                            <div><i class="fa-solid fa-users-gear text-goldbrand-500 ml-1"></i> الفريق: <strong>${b.assignedTeam || 'قيد التعيين'}</strong></div>
+                            <div class="truncate"><i class="fa-solid fa-location-dot text-skybrand-500 ml-1"></i> ${b.address}</div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-sm font-black text-royal-900">${b.totalPrice} <small class="text-[10px]">ج.م</small></span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openInvoiceModal('${b.id}')" class="bg-amber-50 hover:bg-amber-100 text-goldbrand-600 text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+                                    <i class="fa-solid fa-file-invoice"></i> الفاتورة
+                                </button>
+                                ${['pending', 'confirmed', 'onway'].includes(b.status) ? `
+                                    <button onclick="cancelCustomerOrder('${b.id}')" class="bg-rose-50 text-rose-600 text-[11px] font-bold px-2.5 py-1.5 rounded-xl">إلغاء</button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        ${b.status === 'completed' ? `
+                            <div class="border-t border-slate-100 pt-2 flex items-center justify-between">
+                                <span class="text-[10px] font-bold text-slate-500">تقييم الخدمة:</span>
+                                <div class="flex gap-1">${starsHtml}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function cancelCustomerOrder(orderId) {
+            const b = appState.bookings.find(item => item.id === orderId);
+            if (b) {
+                b.status = 'cancelled';
+                saveAllToStorage();
+                renderBookingsList();
+                showToast(`تم إلغاء الطلب #${orderId}`, 'sky');
+            }
+        }
+
+        function rateBooking(orderId, stars) {
+            const b = appState.bookings.find(item => item.id === orderId);
+            if (b) {
+                b.rating = stars;
+                saveAllToStorage();
+                renderBookingsList();
+                showToast(`شكراً لتقييمك (${stars} نجوم) 💛`, 'gold');
+            }
+        }
+
+        function setDefaultBookingDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const iso = tomorrow.toISOString().split('T')[0];
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                dateInput.value = iso;
+                dateInput.min = iso;
+            }
+        }
+
+        function copyPromoCode() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'SAMAR20';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ كود الخصم SAMAR20 بنجاح! 🎉', 'gold');
+        }
+
+        function applyPromoAndBook() {
+            appState.promoApplied = true;
+            document.getElementById('promo-input').value = 'SAMAR20';
+            const msgEl = document.getElementById('promo-status-msg');
+            msgEl.textContent = '✓ تم تفعيل خصم 20% بنجاح!';
+            msgEl.className = 'text-[11px] font-bold text-emerald-600 block';
+            recalculatePrice();
+            switchTab('book');
+            showToast('تم تفعيل خصم 20% على فاتورتك!', 'gold');
+        }
+
+        function applyPromoInput() {
+            const val = document.getElementById('promo-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('promo-status-msg');
+            if (val === 'SAMAR20' || val === 'SAMAR') {
+                appState.promoApplied = true;
+                msgEl.textContent = '✓ تم تفعيل خصم 20% على إجمالي الطلب!';
+                msgEl.className = 'text-[11px] font-bold text-emerald-600 block';
+                showToast('مبروك! حصلت على خصم 20% ✨', 'gold');
+            } else {
+                appState.promoApplied = false;
+                msgEl.textContent = '✕ كود الخصم غير صحيح. جرب SAMAR20';
+                msgEl.className = 'text-[11px] font-bold text-rose-500 block';
+            }
+            recalculatePrice();
+        }
+
+        function renderFAQ() {
+            document.getElementById('faq-container').innerHTML = FAQ_DATA.map((item, idx) => `
+                <div class="border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFAQ(${idx})" class="w-full p-2.5 text-right flex items-center justify-between gap-2 text-xs font-extrabold text-royal-900">
+                        <span>${item.q}</span>
+                        <i id="faq-icon-${idx}" class="fa-solid fa-chevron-down text-skybrand-500 text-[10px] transition-transform"></i>
+                    </button>
+                    <div id="faq-answer-${idx}" class="hidden px-2.5 pb-2.5 text-[11px] text-slate-600 leading-relaxed border-t border-slate-100 pt-1.5">
+                        ${item.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFAQ(idx) {
+            document.getElementById(`faq-answer-${idx}`).classList.toggle('hidden');
+            document.getElementById(`faq-icon-${idx}`).classList.toggle('rotate-180');
+        }
+
+        function changeUserCity(city) {
+            showToast(`تم تحديث نطاق الخدمة إلى: ${city}`, 'sky');
+        }
+
+        function handleSupportTicketSubmit(event) {
+            event.preventDefault();
+            const typeEl = document.getElementById('support-type');
+            const nameEl = document.getElementById('support-name');
+            const phoneEl = document.getElementById('support-phone');
+            const msgEl = document.getElementById('support-message');
+
+            const type = typeEl ? typeEl.value : 'استفسار عن خدمة';
+            const name = nameEl ? nameEl.value.trim() : '';
+            const phone = phoneEl ? phoneEl.value.trim() : '';
+            const message = msgEl ? msgEl.value.trim() : '';
+
+            if (!name || !phone || !message) {
+                showToast('يرجى إدخال الاسم ورقم الهاتف ونص الرسالة', 'error');
+                return;
+            }
+
+            const ticket = {
+                id: 'SUP-' + Math.floor(1000 + Math.random() * 9000),
+                type,
+                name,
+                phone,
+                message,
+                status: 'تم الاستلام',
+                createdAt: new Date().toLocaleDateString('ar-EG')
+            };
+
+            appState.supportTickets.unshift(ticket);
+            saveAllToStorage();
+            renderSupportTickets();
+            if (msgEl) msgEl.value = '';
+            showToast(`تم إرسال رسالتك بنجاح (#${ticket.id}) ✨`, 'gold');
+        }
+
+        function renderSupportTickets() {
+            const listEl = document.getElementById('support-tickets-list');
+            const countEl = document.getElementById('support-tickets-count');
+            if (!listEl || !countEl) return;
+
+            countEl.textContent = `${appState.supportTickets.length} رسائل`;
+            if (appState.supportTickets.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">لا توجد رسائل دعم مرسلة حتى الآن</p>`;
+                return;
+            }
+
+            listEl.innerHTML = appState.supportTickets.map(t => `
+                <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-2.5 space-y-1">
+                    <div class="flex items-center justify-between text-[10px]">
+                        <span class="font-black text-skybrand-600">#${t.id} • ${t.type}</span>
+                        <span class="bg-emerald-100 text-emerald-700 font-extrabold px-2 py-0.5 rounded-full">${t.status}</span>
+                    </div>
+                    <p class="text-xs font-bold text-royal-900 leading-relaxed">${t.message}</p>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                        <span>${t.name} (${t.phone})</span>
+                        <span>${t.createdAt}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let toastTimeout;
+        function showToast(message, type = 'sky') {
+            const toast = document.getElementById('toast-notification');
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-text').textContent = message;
+
+            if (type === 'gold') {
+                box.className = 'bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-goldbrand-400 flex items-center gap-2.5 text-xs font-bold';
+                icon.className = 'fa-solid fa-sparkles text-goldbrand-400 text-sm';
+            } else if (type === 'error') {
+                box.className = 'bg-rose-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-rose-500 flex items-center gap-2.5 text-xs font-bold';
+                icon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-sm';
+            } else {
+                box.className = 'bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-skybrand-400 flex items-center gap-2.5 text-xs font-bold';
+                icon.className = 'fa-solid fa-circle-info text-skybrand-400 text-sm';
+            }
+
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 3000);
+        }
+    </script>
+<script src="./config.js"></script><script src="./cloud-client.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body>
+</html>
