@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0A2540"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سمر كلين | لوحة تحكم الإدارة والعمليات</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: { 950: '#061729', 900: '#0A2540', 800: '#103A63', 700: '#17528A' },
+                        skybrand: { 400: '#38BDF8', 500: '#00A8E8', 600: '#0284C7' },
+                        goldbrand: { 300: '#FCD34D', 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+                    },
+                    boxShadow: {
+                        'glow-sky': '0 0 20px rgba(0, 168, 232, 0.35)',
+                        'glow-gold': '0 0 18px rgba(251, 191, 36, 0.45)',
+                        'app-frame': '0 25px 60px -15px rgba(6, 23, 41, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top right, #103A63 0%, #0A2540 50%, #051322 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+        }
+        .sparkle-anim { animation: twinkle 2.8s infinite ease-in-out; }
+        @media print {
+            body * { visibility: hidden; }
+            #invoice-printable-area, #invoice-printable-area * { visibility: visible; }
+            #invoice-printable-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center sm:py-5">
+
+    <div class="hidden lg:flex fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-skybrand-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-goldbrand-400/15 rounded-full blur-3xl"></div>
+        <i class="fa-solid fa-sparkles text-goldbrand-400/40 text-3xl absolute top-20 left-1/4 sparkle-anim"></i>
+    </div>
+
+    <div id="admin-shell" class="relative z-10 w-full sm:max-w-[480px] h-[100dvh] sm:h-[860px] sm:max-h-[94vh] bg-slate-100 sm:rounded-[2.5rem] sm:border-[6px] sm:border-royal-800 shadow-app-frame flex flex-col overflow-hidden">
+
+        <!-- الهيدر العلوي -->
+        <header class="relative bg-gradient-to-l from-royal-950 via-royal-900 to-royal-800 text-white px-4 pt-3.5 pb-3.5 shadow-lg shrink-0 z-20 rounded-b-3xl">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="relative w-11 h-11 rounded-2xl p-0.5 bg-gradient-to-tr from-goldbrand-500 via-goldbrand-300 to-skybrand-400 shadow-glow-gold shrink-0">
+                        <img src="./logo.jpg"
+                             alt="شعار سمر كلين"
+                             onerror="this.onerror=null; this.src='./logo.jpg';"
+                             class="w-10 h-10 rounded-[14px] object-cover bg-royal-900">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-royal-900 rounded-full"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-base font-black tracking-wide text-white leading-tight">سمر كلين</h1>
+                            <span class="bg-goldbrand-400 text-royal-950 text-[9px] font-black px-2 py-0.5 rounded-full">ADMIN</span>
+                        </div>
+                        <p class="text-[11px] text-skybrand-400 font-medium">لوحة إدارة الطلبات والفرق</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="bg-gradient-to-l from-goldbrand-400 to-goldbrand-500 hover:from-goldbrand-300 text-royal-950 text-[11px] font-black px-3 py-2 rounded-xl shadow-glow-gold transition active:scale-95 flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>واجهة العميل</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 overflow-y-auto no-scrollbar pb-8 pt-4 px-4 space-y-4">
+
+            <!-- العنوان وزر إضافة حجز هاتفي -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-black text-skybrand-600 bg-sky-100 px-2.5 py-0.5 rounded-full">نظام إدارة العمليات</span>
+                    <h2 class="text-base font-black text-royal-900 mt-1">لوحة تحكم سمر كلين</h2>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="syncAdminData()" title="تحديث البيانات" class="bg-white hover:bg-slate-50 border border-slate-200 text-royal-900 text-xs font-bold px-2.5 py-2 rounded-xl shadow-sm active:scale-95">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                    <button onclick="toggleQuickAdminOrderModal(true)" class="bg-royal-900 hover:bg-royal-800 text-goldbrand-400 text-xs font-black px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95">
+                        <i class="fa-solid fa-plus"></i> حجز هاتفي
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقات الإحصائيات الحية -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-gradient-to-br from-royal-950 to-royal-800 text-white p-3.5 rounded-3xl shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-slate-300 font-bold">إجمالي الإيرادات</span>
+                        <i class="fa-solid fa-sack-dollar text-goldbrand-400 text-sm"></i>
+                    </div>
+                    <div class="text-xl font-black text-goldbrand-400"><span id="admin-stat-revenue">0</span> <small class="text-[10px] text-white">ج.م</small></div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-slate-500 font-bold">الطلبات النشطة</span>
+                        <i class="fa-solid fa-truck-fast text-skybrand-500 text-sm"></i>
+                    </div>
+                    <div class="text-xl font-black text-royal-900"><span id="admin-stat-active">0</span> <small class="text-[10px] text-slate-400">طلب</small></div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-slate-500 font-bold">الطلبات المكتملة</span>
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+                    </div>
+                    <div class="text-xl font-black text-emerald-600"><span id="admin-stat-completed">0</span> <small class="text-[10px] text-slate-400">منجز</small></div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-slate-500 font-bold">متوسط التقييم</span>
+                        <i class="fa-solid fa-star text-goldbrand-500 text-sm"></i>
+                    </div>
+                    <div class="text-xl font-black text-royal-900"><span id="admin-stat-rating">4.9</span> <small class="text-[10px] text-slate-400">/ 5</small></div>
+                </div>
+            </div>
+
+            <!-- تبويبات الإدارة: الطلبات ورسائل الدعم -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-2xl text-xs font-black">
+                <button id="adm-tab-orders" onclick="switchAdminSection('orders')" class="py-2 rounded-xl bg-white text-royal-900 shadow-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-clipboard-list text-skybrand-600"></i>
+                    <span>الطلبات والفرق</span>
+                </button>
+                <button id="adm-tab-support" onclick="switchAdminSection('support')" class="py-2 rounded-xl text-slate-600 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-headset text-goldbrand-600"></i>
+                    <span>رسائل الدعم (<span id="adm-support-badge">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- قسم إدارة الطلبات وتوزيع فرق العمل -->
+            <section id="admin-section-orders" class="space-y-2.5">
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="admin-search-input" oninput="renderAdminDashboard()" placeholder="ابحث برقم الطلب، اسم العميل، أو الهاتف..."
+                               class="w-full bg-white border border-slate-200 rounded-2xl pr-8 pl-3 py-2 text-xs font-medium text-royal-900 focus:outline-none focus:border-skybrand-500">
+                    </div>
+                    <select id="admin-status-filter" onchange="renderAdminDashboard()" class="bg-white border border-slate-200 rounded-2xl px-2.5 py-2 text-xs font-bold text-royal-900 focus:outline-none focus:border-skybrand-500">
+                        <option value="all">كل الحالات</option>
+                        <option value="pending">قيد المراجعة</option>
+                        <option value="confirmed">تم التأكيد</option>
+                        <option value="onway">الفريق في الطريق</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="cancelled">ملغي</option>
+                    </select>
+                </div>
+
+                <div id="admin-orders-list" class="space-y-3"></div>
+            </section>
+
+            <!-- قسم رسائل الدعم الواردة من العملاء -->
+            <section id="admin-section-support" class="hidden space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-black text-royal-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope-open-text text-skybrand-600"></i>
+                        رسائل واستفسارات العملاء
+                    </h3>
+                    <span class="text-[10px] text-slate-500 font-bold">مرتبطة بواجهة العميل</span>
+                </div>
+                <div id="admin-support-list" class="space-y-2.5"></div>
+            </section>
+
+        </main>
+
+        <!-- نافذة الفاتورة الإلكترونية الرسمية -->
+        <div id="invoice-modal" class="hidden fixed inset-0 z-50 bg-royal-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+                <div id="invoice-printable-area" class="p-5 overflow-y-auto space-y-4 bg-white text-royal-950">
+                    <div class="flex items-center justify-between border-b-2 border-royal-900 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img src="./logo.jpg" alt="شعار سمر كلين" onerror="this.onerror=null; this.src='./logo.jpg';" class="w-11 h-11 rounded-xl object-cover border border-goldbrand-400">
+                            <div>
+                                <h3 class="text-base font-black text-royal-900">سمر كلين</h3>
+                                <p class="text-[10px] text-slate-500 font-bold">لخدمات التنظيف المتكاملة</p>
+                                <p class="text-[10px] text-skybrand-600 font-bold" dir="ltr">01206707348 / 01501817300</p>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <span class="bg-royal-900 text-goldbrand-400 text-[10px] font-black px-2.5 py-1 rounded-lg block">إيصال رسمي</span>
+                            <span id="inv-number" class="text-xs font-black text-royal-900 mt-1 block">#SC-0000</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-3 text-xs space-y-1 border border-slate-100">
+                        <div class="flex justify-between"><span class="text-slate-500">العميل:</span><span id="inv-customer" class="font-extrabold">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">الهاتف:</span><span id="inv-phone" class="font-bold" dir="ltr">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">تاريخ الزيارة:</span><span id="inv-date" class="font-bold">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">الفريق المنفذ:</span><span id="inv-team" class="font-bold text-skybrand-600">-</span></div>
+                        <div class="pt-1 border-t border-slate-200"><span class="text-slate-500 block">العنوان:</span><span id="inv-address" class="font-bold text-[11px]">-</span></div>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between font-black text-royal-900 border-b border-slate-200 pb-1">
+                            <span>بيان الخدمة</span>
+                            <span>التفاصيل</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span id="inv-service" class="font-bold">-</span>
+                            <span id="inv-specs" class="text-slate-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">نظام الزيارة:</span>
+                            <span id="inv-plan" class="font-bold text-emerald-600">-</span>
+                        </div>
+                        <div id="inv-addons-box" class="text-[11px] text-slate-600 bg-sky-50/60 p-2 rounded-xl"></div>
+                    </div>
+
+                    <div class="bg-royal-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-skybrand-400 block">الإجمالي المدفوع / المستحق</span>
+                            <span class="text-[10px] text-slate-300">شامل كافة الرسوم والضرائب</span>
+                        </div>
+                        <div class="text-xl font-black text-goldbrand-400">
+                            <span id="inv-total">0</span> <small class="text-xs text-white">ج.م</small>
+                        </div>
+                    </div>
+
+                    <p class="text-center text-[10px] text-slate-400 font-bold">شكراً لثقتكم في سمر كلين ✨ ضمان الرضا 100%</p>
+                </div>
+
+                <div class="no-print p-3 bg-slate-50 border-t border-slate-200 flex gap-2">
+                    <button onclick="window.print()" class="flex-1 bg-royal-900 hover:bg-royal-800 text-goldbrand-400 font-black text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> طباعة / حفظ PDF
+                    </button>
+                    <button onclick="document.getElementById('invoice-modal').classList.add('hidden')" class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs py-2.5 rounded-xl">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة إضافة حجز هاتفي سريع -->
+        <div id="admin-quick-order-modal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <form onsubmit="handleAdminQuickOrder(event)" class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <h3 class="text-sm font-black text-royal-900">إضافة حجز هاتفي جديد</h3>
+                    <button type="button" onclick="toggleQuickAdminOrderModal(false)" class="text-slate-400 hover:text-rose-500">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم العميل *</label>
+                    <input type="text" id="adm-q-name" required placeholder="اسم العميل" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+                        <input type="tel" id="adm-q-phone" required placeholder="010xxxxxxxx" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">التكلفة (ج.م) *</label>
+                        <input type="number" id="adm-q-price" required value="550" min="50" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">نوع الخدمة</label>
+                        <select id="adm-q-service" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                            <option value="تنظيف شامل للمنازل">تنظيف شامل للمنازل</option>
+                            <option value="تنظيف عميق للمطابخ والحمامات">تنظيف عميق للمطابخ والحمامات</option>
+                            <option value="تنظيف المفروشات والسجاد">تنظيف المفروشات والسجاد</option>
+                            <option value="تنظيف ما بعد التشطيب">تنظيف ما بعد التشطيب</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">تاريخ الزيارة</label>
+                        <input type="date" id="adm-q-date" required class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">العنوان *</label>
+                    <input type="text" id="adm-q-address" required placeholder="عنوان العميل" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                </div>
+                <button type="submit" class="w-full bg-royal-900 text-goldbrand-400 font-black text-xs py-3 rounded-xl shadow-md">
+                    حفظ وإضافة للجدول
+                </button>
+            </form>
+        </div>
+
+        <!-- إشعار Toast -->
+        <div id="toast-notification" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-3 w-[90%] max-w-[400px]">
+            <div id="toast-box" class="bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-skybrand-400/40 flex items-center gap-2.5 text-xs font-bold">
+                <i id="toast-icon" class="fa-solid fa-sparkles text-goldbrand-400 text-sm"></i>
+                <span id="toast-text" class="flex-1">رسالة تنبيه</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TEAMS_LIST = [
+            'لم يتم التعيين بعد',
+            'فريق سمر 1 (تنظيف شامل)',
+            'فريق ندى 2 (تنظيف عميق)',
+            'فريق البخار والمفروشات',
+            'فريق التعقيم السريع'
+        ];
+
+        const ORDER_STATUSES = [
+            { value: 'pending', label: 'قيد المراجعة', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200', icon: 'fa-hourglass-half' },
+            { value: 'confirmed', label: 'تم التأكيد', badgeClass: 'bg-sky-100 text-skybrand-700 border-sky-200', icon: 'fa-thumbs-up' },
+            { value: 'onway', label: 'الفريق في الطريق', badgeClass: 'bg-indigo-100 text-indigo-700 border-indigo-200', icon: 'fa-truck-fast' },
+            { value: 'completed', label: 'مكتمل', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', icon: 'fa-circle-check' },
+            { value: 'cancelled', label: 'ملغي', badgeClass: 'bg-rose-100 text-rose-700 border-rose-200', icon: 'fa-circle-xmark' }
+        ];
+
+        let adminState = {
+            activeSection: 'orders',
+            bookings: [],
+            supportTickets: []
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setDefaultQuickOrderDate();
+            loadAdminData();
+            renderAdminDashboard();
+            renderAdminSupportTickets();
+        });
+
+        function setDefaultQuickOrderDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const iso = tomorrow.toISOString().split('T')[0];
+            const el = document.getElementById('adm-q-date');
+            if (el) el.value = iso;
+        }
+
+        function loadAdminData() {
+            try {
+                const savedBookings = localStorage.getItem('samar_clean_bookings_v2');
+                const savedTickets = localStorage.getItem('samar_clean_support_tickets_v1');
+
+                adminState.supportTickets = savedTickets ? JSON.parse(savedTickets) : [];
+
+                if (savedBookings) {
+                    adminState.bookings = JSON.parse(savedBookings);
+                } else {
+                    adminState.bookings = [
+                        {
+                            id: 'SC-8105',
+                            serviceName: 'تنظيف شامل للمنازل',
+                            planName: 'اشتراك شهري (خصم 20%)',
+                            date: '2026-12-12',
+                            time: '11:00 صباحاً',
+                            rooms: 3,
+                            bathrooms: 2,
+                            area: 160,
+                            addons: ['تلميع النوافذ والشرفات'],
+                            totalPrice: 680,
+                            status: 'onway',
+                            assignedTeam: 'فريق سمر 1 (تنظيف شامل)',
+                            rating: 0,
+                            customerName: 'أ. نهى عبد الرحمن',
+                            customerPhone: '01012345678',
+                            address: 'التجمع الخامس، شارع التسعين الشمالي',
+                            gpsLink: ''
+                        },
+                        {
+                            id: 'SC-7941',
+                            serviceName: 'تنظيف عميق للمطابخ والحمامات',
+                            planName: 'زيارة واحدة',
+                            date: '2026-12-02',
+                            time: '02:00 ظهراً',
+                            rooms: 2,
+                            bathrooms: 2,
+                            area: 140,
+                            addons: ['تنظيف الفرن والبوتاجاز', 'توفير مواد التنظيف كاملة'],
+                            totalPrice: 960,
+                            status: 'completed',
+                            assignedTeam: 'فريق ندى 2 (تنظيف عميق)',
+                            rating: 5,
+                            customerName: 'م. كريم محمود',
+                            customerPhone: '01198765432',
+                            address: 'مدينة نصر، عباس العقاد',
+                            gpsLink: ''
+                        }
+                    ];
+                    saveAdminData();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function saveAdminData() {
+            localStorage.setItem('samar_clean_bookings_v2', JSON.stringify(adminState.bookings));
+            localStorage.setItem('samar_clean_support_tickets_v1', JSON.stringify(adminState.supportTickets));
+        }
+
+        function syncAdminData() {
+            loadAdminData();
+            renderAdminDashboard();
+            renderAdminSupportTickets();
+            showToast('تم تحديث البيانات من التخزين المحلي 🔄', 'sky');
+        }
+
+        function switchAdminSection(section) {
+            adminState.activeSection = section;
+            const ordersSec = document.getElementById('admin-section-orders');
+            const supportSec = document.getElementById('admin-section-support');
+            const btnOrders = document.getElementById('adm-tab-orders');
+            const btnSupport = document.getElementById('adm-tab-support');
+
+            if (section === 'support') {
+                ordersSec.classList.add('hidden');
+                supportSec.classList.remove('hidden');
+                btnSupport.className = 'py-2 rounded-xl bg-white text-royal-900 shadow-sm transition flex items-center justify-center gap-1.5';
+                btnOrders.className = 'py-2 rounded-xl text-slate-600 transition flex items-center justify-center gap-1.5';
+                renderAdminSupportTickets();
+            } else {
+                supportSec.classList.add('hidden');
+                ordersSec.classList.remove('hidden');
+                btnOrders.className = 'py-2 rounded-xl bg-white text-royal-900 shadow-sm transition flex items-center justify-center gap-1.5';
+                btnSupport.className = 'py-2 rounded-xl text-slate-600 transition flex items-center justify-center gap-1.5';
+                renderAdminDashboard();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const validOrders = adminState.bookings.filter(b => b.status !== 'cancelled');
+            const totalRev = validOrders.reduce((sum, b) => sum + (Number(b.totalPrice) || 0), 0);
+            const activeOrders = adminState.bookings.filter(b => ['pending', 'confirmed', 'onway'].includes(b.status)).length;
+            const completedOrders = adminState.bookings.filter(b => b.status === 'completed').length;
+            const ratedOrders = adminState.bookings.filter(b => b.rating > 0);
+            const avgRating = ratedOrders.length > 0
+                ? (ratedOrders.reduce((s, b) => s + b.rating, 0) / ratedOrders.length).toFixed(1)
+                : '4.9';
+
+            document.getElementById('admin-stat-revenue').textContent = totalRev.toLocaleString('ar-EG');
+            document.getElementById('admin-stat-active').textContent = activeOrders;
+            document.getElementById('admin-stat-completed').textContent = completedOrders;
+            document.getElementById('admin-stat-rating').textContent = avgRating;
+            document.getElementById('adm-support-badge').textContent = adminState.supportTickets.length;
+
+            const query = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('admin-status-filter')?.value || 'all';
+
+            const filtered = adminState.bookings.filter(order => {
+                const matchStatus = statusFilter === 'all' || order.status === statusFilter;
+                const matchQuery = !query ||
+                    String(order.id).toLowerCase().includes(query) ||
+                    String(order.customerName || '').toLowerCase().includes(query) ||
+                    String(order.customerPhone || '').toLowerCase().includes(query) ||
+                    String(order.serviceName || '').toLowerCase().includes(query);
+                return matchStatus && matchQuery;
+            });
+
+            const listContainer = document.getElementById('admin-orders-list');
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-200 text-xs text-slate-500">لا توجد طلبات مطابقة للبحث أو الفلتر</div>`;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(order => {
+                const stObj = ORDER_STATUSES.find(s => s.value === order.status) || ORDER_STATUSES[0];
+                const statusOptions = ORDER_STATUSES.map(st =>
+                    `<option value="${st.value}" ${order.status === st.value ? 'selected' : ''}>${st.label}</option>`
+                ).join('');
+
+                const teamOptions = TEAMS_LIST.map(tm =>
+                    `<option value="${tm}" ${order.assignedTeam === tm ? 'selected' : ''}>${tm}</option>`
+                ).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-black text-skybrand-600">#${order.id}</span>
+                                    <span class="text-xs font-black text-royal-900">• ${order.customerName || 'عميل'}</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${stObj.badgeClass}">
+                                        <i class="fa-solid ${stObj.icon}"></i> ${stObj.label}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-600 mt-0.5">${order.serviceName} (${order.totalPrice} ج.م)</p>
+                                <p class="text-[10px] text-slate-400" dir="ltr">${order.customerPhone || ''}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <a href="tel:${order.customerPhone}" class="w-8 h-8 rounded-xl bg-sky-50 text-skybrand-600 flex items-center justify-center text-xs" title="اتصال بالعميل">
+                                    <i class="fa-solid fa-phone"></i>
+                                </a>
+                                <button type="button" onclick="deleteAdminOrder('${order.id}')" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xs" title="حذف الطلب">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fa-regular fa-clock ml-1 text-skybrand-500"></i>${order.date} (${order.time})</span>
+                                ${order.gpsLink ? `<a href="${order.gpsLink}" target="_blank" class="text-skybrand-600 font-bold underline">خريطة GPS</a>` : ''}
+                            </div>
+                            <div class="truncate"><i class="fa-solid fa-location-dot ml-1 text-goldbrand-500"></i>${order.address || 'غير محدد'}</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-0.5">حالة الطلب</label>
+                                <select onchange="adminChangeOrderStatus('${order.id}', this.value)" class="w-full text-[11px] font-extrabold bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-royal-900">
+                                    ${statusOptions}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-0.5">تعيين فريق العمل</label>
+                                <select onchange="adminAssignTeam('${order.id}', this.value)" class="w-full text-[11px] font-extrabold bg-amber-50/60 border border-amber-200 rounded-xl px-2 py-1.5 text-royal-900">
+                                    ${teamOptions}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button onclick="openInvoiceModal('${order.id}')" class="text-[11px] font-extrabold text-skybrand-600 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-file-invoice"></i> معاينة الفاتورة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function adminChangeOrderStatus(orderId, newStatus) {
+            const order = adminState.bookings.find(b => b.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                saveAdminData();
+                renderAdminDashboard();
+                const stObj = ORDER_STATUSES.find(s => s.value === newStatus);
+                showToast(`تم تحديث حالة الطلب #${orderId} إلى: ${stObj ? stObj.label : newStatus}`, 'sky');
+            }
+        }
+
+        function adminAssignTeam(orderId, teamName) {
+            const order = adminState.bookings.find(b => b.id === orderId);
+            if (order) {
+                order.assignedTeam = teamName;
+                if (order.status === 'pending' && teamName !== 'لم يتم التعيين بعد') {
+                    order.status = 'confirmed';
+                }
+                saveAdminData();
+                renderAdminDashboard();
+                showToast(`تم تعيين (${teamName}) للطلب #${orderId}`, 'gold');
+            }
+        }
+
+        function deleteAdminOrder(orderId) {
+            adminState.bookings = adminState.bookings.filter(b => b.id !== orderId);
+            saveAdminData();
+            renderAdminDashboard();
+            showToast(`تم حذف الطلب #${orderId}`, 'sky');
+        }
+
+        function toggleQuickAdminOrderModal(show) {
+            const modal = document.getElementById('admin-quick-order-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function handleAdminQuickOrder(e) {
+            e.preventDefault();
+            const orderId = 'SC-' + Math.floor(1000 + Math.random() * 9000);
+            const dateVal = document.getElementById('adm-q-date').value || new Date().toISOString().split('T')[0];
+
+            adminState.bookings.unshift({
+                id: orderId,
+                serviceName: document.getElementById('adm-q-service').value,
+                planName: 'حجز هاتفي مباشر',
+                date: dateVal,
+                time: '11:00 صباحاً',
+                rooms: 2,
+                bathrooms: 1,
+                area: 120,
+                addons: [],
+                totalPrice: Number(document.getElementById('adm-q-price').value) || 550,
+                status: 'confirmed',
+                assignedTeam: 'فريق سمر 1 (تنظيف شامل)',
+                rating: 0,
+                customerName: document.getElementById('adm-q-name').value.trim(),
+                customerPhone: document.getElementById('adm-q-phone').value.trim(),
+                address: document.getElementById('adm-q-address').value.trim(),
+                gpsLink: ''
+            });
+
+            saveAdminData();
+            renderAdminDashboard();
+            toggleQuickAdminOrderModal(false);
+            e.target.reset();
+            setDefaultQuickOrderDate();
+            showToast(`تم إضافة الحجز الهاتفي #${orderId} بنجاح`, 'gold');
+        }
+
+        function renderAdminSupportTickets() {
+            const container = document.getElementById('admin-support-list');
+            document.getElementById('adm-support-badge').textContent = adminState.supportTickets.length;
+
+            if (!adminState.supportTickets || adminState.supportTickets.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-200 text-xs text-slate-500">لا توجد رسائل دعم واردة حالياً</div>`;
+                return;
+            }
+
+            container.innerHTML = adminState.supportTickets.map(t => `
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-black text-skybrand-600">#${t.id} • ${t.type}</span>
+                        <span class="bg-emerald-100 text-emerald-700 font-extrabold px-2.5 py-0.5 rounded-full text-[10px]">${t.status}</span>
+                    </div>
+                    <p class="text-xs font-bold text-royal-900 leading-relaxed bg-slate-50 p-2.5 rounded-2xl">${t.message}</p>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+                        <span><strong>${t.name}</strong> — <span dir="ltr">${t.phone}</span></span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] text-slate-400">${t.createdAt}</span>
+                            <a href="tel:${t.phone}" class="text-skybrand-600 font-bold"><i class="fa-solid fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openInvoiceModal(orderId) {
+            const order = adminState.bookings.find(b => b.id === orderId);
+            if (!order) return;
+
+            document.getElementById('inv-number').textContent = `#${order.id}`;
+            document.getElementById('inv-customer').textContent = order.customerName || 'عميل سمر كلين';
+            document.getElementById('inv-phone').textContent = order.customerPhone || '01206707348 / 01501817300';
+            document.getElementById('inv-date').textContent = `${order.date} | ${order.time}`;
+            document.getElementById('inv-team').textContent = order.assignedTeam || 'فريق سمر كلين';
+            document.getElementById('inv-address').textContent = order.address;
+            document.getElementById('inv-service').textContent = order.serviceName;
+            document.getElementById('inv-specs').textContent = `${order.rooms} غرف، ${order.bathrooms} حمام (${order.area} م²)`;
+            document.getElementById('inv-plan').textContent = order.planName || 'زيارة واحدة';
+            document.getElementById('inv-total').textContent = order.totalPrice;
+
+            const addonsBox = document.getElementById('inv-addons-box');
+            if (order.addons && order.addons.length > 0) {
+                addonsBox.innerHTML = `<strong>الإضافات:</strong> ${order.addons.join(' • ')}`;
+                addonsBox.classList.remove('hidden');
+            } else {
+                addonsBox.classList.add('hidden');
+            }
+
+            document.getElementById('invoice-modal').classList.remove('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message, type = 'sky') {
+            const toast = document.getElementById('toast-notification');
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-text').textContent = message;
+
+            if (type === 'gold') {
+                box.className = 'bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-goldbrand-400 flex items-center gap-2.5 text-xs font-bold';
+                icon.className = 'fa-solid fa-sparkles text-goldbrand-400 text-sm';
+            } else {
+                box.className = 'bg-royal-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-skybrand-400 flex items-center gap-2.5 text-xs font-bold';
+                icon.className = 'fa-solid fa-circle-info text-skybrand-400 text-sm';
+            }
+
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 3000);
+        }
+    </script>
+<script src="./config.js"></script><script src="./cloud-client.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body>
+</html>
